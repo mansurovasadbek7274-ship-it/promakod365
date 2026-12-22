@@ -1,0 +1,895 @@
+<!DOCTYPE html><html lang="uz"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Promakod365 — O‘zbekiston promokodlar katalogi</title>
+  <link rel="icon" type="image/jpeg" href="img/logo.jpg">
+  <meta name="description" content="O‘zbekistondagi eng yangi va faol promokodlar: Bellissimo Pizza, Yandex Eats, Yandex Lavka, WB Taxi, Uzum Market, TBC Bank, JET va boshqa chegirmalar.">
+  <meta name="keywords" content="promokod, promakod365, chegirmalar, uzum market promokod, yandex eats promokod, bellissimo promokod, wb taxi promokod">
+  <meta property="og:title" content="Promakod365 — O‘zbekiston promokodlar katalogi">
+  <meta property="og:description" content="Bellissimo, Yandex Eats, WB Taxi, Uzum, TBC Bank va boshqa xizmatlar uchun faol promokodlar.">
+  <meta property="og:type" content="website">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#F59E0B',
+        'on-accent': '#181D1A',
+        'success': '#057A55',
+        'on-success': '#FFFFFF',
+        'light-primary': '#005F41',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#057A55',
+        'light-on-primary-container': '#A5FFD3',
+        'light-secondary': '#436554',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C5EBD5',
+        'light-on-secondary-container': '#153628',
+        'light-tertiary': '#8A3937',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A8504D',
+        'light-on-tertiary-container': '#FFE7E5',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F6FBF5',
+        'light-on-background': '#181D1A',
+        'light-surface': '#F6FBF5',
+        'light-surface-dim': '#D6DBD6',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F0F5EF',
+        'light-surface-container': '#EAEFEA',
+        'light-surface-container-high': '#E5E9E4',
+        'light-surface-container-highest': '#DFE4DE',
+        'light-on-surface': '#181D1A',
+        'light-surface-variant': '#D9E5DC',
+        'light-on-surface-variant': '#3E4943',
+        'light-outline': '#6E7A72',
+        'light-outline-variant': '#BDC9C1',
+        'light-inverse-surface': '#2C322E',
+        'light-inverse-on-surface': '#EDF2EC',
+        'light-inverse-primary': '#7AD9AD',
+        'dark-primary': '#7AD9AD',
+        'dark-on-primary': '#003825',
+        'dark-primary-container': '#057A55',
+        'dark-on-primary-container': '#A5FFD3',
+        'dark-secondary': '#AACFBA',
+        'dark-on-secondary': '#153628',
+        'dark-secondary-container': '#2E5040',
+        'dark-on-secondary-container': '#C5EBD5',
+        'dark-tertiary': '#FFB3AF',
+        'dark-on-tertiary': '#5D1718',
+        'dark-tertiary-container': '#A8504D',
+        'dark-on-tertiary-container': '#FFE7E5',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0F1412',
+        'dark-on-background': '#DFE4DE',
+        'dark-surface': '#0F1412',
+        'dark-surface-dim': '#0F1412',
+        'dark-surface-bright': '#353A37',
+        'dark-surface-container-lowest': '#0A0F0C',
+        'dark-surface-container-low': '#181D1A',
+        'dark-surface-container': '#1C211E',
+        'dark-surface-container-high': '#262B28',
+        'dark-surface-container-highest': '#313632',
+        'dark-on-surface': '#DFE4DE',
+        'dark-surface-variant': '#3E4943',
+        'dark-on-surface-variant': '#BDC9C1',
+        'dark-outline': '#88948B',
+        'dark-outline-variant': '#3E4943',
+        'dark-inverse-surface': '#DFE4DE',
+        'dark-inverse-on-surface': '#2C322E',
+        'dark-inverse-primary': '#006C4B',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Sora"', 'sans-serif'],
+        'headline': ['"Sora"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'code': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'code-md': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+  <script src="js/config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-black/40 z-30 lg:hidden hidden" onclick="toggleMobileSidebar(false)"></div>
+
+    <!-- Left Sidebar -->
+    <aside id="app-sidebar" class="fixed lg:sticky top-0 left-0 z-40 w-64 min-h-[1024px] bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-r border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between p-5 -translate-x-full lg:translate-x-0 transition-transform duration-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6">
+        <!-- Brand -->
+        <div class="flex items-center justify-between">
+          <a href="#" class="flex items-center gap-2.5">
+            <img src="img/logo.jpg" alt="Promakod365 logotipi" class="w-10 h-10 rounded-lg object-cover border border-light-outline-variant/60 dark:border-dark-outline-variant/60 shrink-0">
+            <div>
+              <span class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface block leading-none" data-design-text-token="headline-sm">Promakod365</span>
+              <span class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Chegirmalar katalogi</span>
+            </div>
+          </a>
+          <button type="button" onclick="toggleMobileSidebar(false)" aria-label="Menyuni yopish" class="lg:hidden p-1.5 rounded-full hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Asosiy menyu" class="flex flex-col gap-1">
+          <a href="#" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">home</span>
+            <span data-design-text-token="label-lg" data-i18n="nav_home">Bosh sahifa</span>
+          </a>
+          <a href="#categories" onclick="toggleMobileSidebar(false)" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">grid_view</span>
+            <span data-design-text-token="label-lg" data-i18n="nav_categories">Kategoriyalar</span>
+          </a>
+          <a href="https://t.me/Asadbek_Mansurov" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">handshake</span>
+            <span data-design-text-token="label-lg" data-i18n="nav_partner">Hamkorlik</span>
+          </a>
+          <a id="admin-nav-link" href="admin.html" hidden class="flex items-center justify-between px-3.5 py-2.5 rounded-md text-light-primary dark:text-dark-primary bg-light-secondary-container/50 dark:bg-dark-secondary-container/50 hover:bg-light-secondary-container dark:hover:bg-dark-secondary-container font-label text-label-lg transition-colors duration-state-change mt-2">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]">admin_panel_settings</span>
+              <span data-design-text-token="label-lg" data-i18n="nav_admin">Admin panel</span>
+            </span>
+            <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer: Socials, Theme -->
+      <div class="flex flex-col gap-4 pt-4 border-t border-light-outline-variant dark:border-dark-outline-variant">
+        <!-- Social Links -->
+        <div class="flex items-center justify-between">
+          <span class="text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm" data-i18n="socials_label">Aloqa</span>
+          <div class="flex items-center gap-1.5">
+            <a href="https://t.me/Asadbek_Mansurov" target="_blank" rel="noopener noreferrer" aria-label="Telegram" class="w-8 h-8 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[16px]">send</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Dark / Light Mode Toggle -->
+        <div class="grid grid-cols-2 gap-1 p-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+          <button type="button" id="theme-light-btn" onclick="setTheme(&#39;light&#39;)" class="flex items-center justify-center gap-1.5 py-1.5 rounded-full bg-light-surface-container-lowest dark:bg-transparent text-light-on-surface dark:text-dark-on-surface-variant font-label text-label-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[16px]">light_mode</span>
+            <span data-design-text-token="label-sm" data-i18n="theme_light">Yorug‘</span>
+          </button>
+          <button type="button" id="theme-dark-btn" onclick="setTheme(&#39;dark&#39;)" class="flex items-center justify-center gap-1.5 py-1.5 rounded-full bg-transparent text-light-on-surface-variant dark:bg-dark-surface-container-high dark:text-dark-on-surface font-label text-label-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[16px]">dark_mode</span>
+            <span data-design-text-token="label-sm" data-i18n="theme_dark">Tungi</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Sticky Top Bar: Mobile Menu + Live Search + O'z/Ru Language Selector -->
+      <header class="sticky top-0 z-20 bg-light-surface/95 dark:bg-dark-surface/95 border-b border-light-outline-variant dark:border-dark-outline-variant px-4 sm:px-6 lg:px-8 py-3.5">
+        <div class="max-w-6xl mx-auto flex items-center justify-between gap-4">
+          <button type="button" onclick="toggleMobileSidebar(true)" aria-label="Menyuni ochish" class="lg:hidden p-2 rounded-md border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface">
+            <span class="material-symbols-outlined text-[20px]">menu</span>
+          </button>
+
+          <!-- Live Search with Brand Suggestions & Promo Count -->
+          <div class="relative flex-1 max-w-xl">
+            <form data-component-id="searchbar-with-suggestions" data-component-type="searchbar" data-component-variant="with-suggestions" role="search" onsubmit="event.preventDefault()" class="relative w-full">
+              <div class="flex items-center bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-full px-4 py-2 focus-within:border-light-primary dark:focus-within:border-dark-primary">
+                <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant dark:text-dark-on-surface-variant mr-2.5" aria-hidden="true">search</span>
+                <input id="live-search-input" type="search" aria-label="Brend yoki promokod qidirish" placeholder="Brend nomi yoki promokod qidiring (Uzum, Yandex...)" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="live-search-dropdown" oninput="handleLiveSearch(this.value)" onfocus="handleLiveSearch(this.value)" class="w-full bg-transparent border-none p-0 text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:ring-0">
+                <span id="search-clear-btn" hidden onclick="clearSearch()" class="cursor-pointer p-1 text-light-on-surface-variant hover:text-light-on-surface">
+                  <span class="material-symbols-outlined text-[18px]">close</span>
+                </span>
+              </div>
+
+              <!-- Live Search Dropdown -->
+              <ul id="live-search-dropdown" role="listbox" aria-label="Qidiruv natijalari" hidden class="absolute left-0 right-0 mt-2 bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-2 space-y-1 z-30 shadow-lg">
+              </ul>
+            </form>
+          </div>
+
+          <!-- Language Selector (O'z / Ru) -->
+          <div class="flex items-center gap-1 p-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant shrink-0" role="group" aria-label="Til tanlagich">
+            <button type="button" id="lang-uz-btn" onclick="setLanguage(&#39;uz&#39;)" class="px-3 py-1 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md transition-colors duration-state-change">
+              <span data-design-text-token="label-md">O‘z</span>
+            </button>
+            <button type="button" id="lang-ru-btn" onclick="setLanguage(&#39;ru&#39;)" class="px-3 py-1 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md transition-colors duration-state-change hover:text-light-on-surface">
+              <span data-design-text-token="label-md">Ru</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 px-4 sm:px-6 lg:px-8 py-6">
+        <div class="max-w-6xl mx-auto flex flex-col gap-8">
+
+          <!-- Auto-Rotating Banner Slider -->
+          <section aria-label="Tavsiya etilgan aksiyalar" class="relative rounded-xl overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container">
+            <div id="banner-track" class="relative">
+              <!-- Slide 1: Bellissimo Pizza -->
+              <div class="banner-slide grid grid-cols-1 md:grid-cols-12 items-center gap-6 p-6 sm:p-8 bg-gradient-to-br from-[#990F0C] via-[#B91C1C] to-[#7F1D1D] text-white min-h-[240px]">
+                <div class="md:col-span-7 flex flex-col gap-3">
+                  <div class="flex items-center gap-2">
+                    <span class="px-3 py-1 rounded-full bg-accent text-on-accent font-label text-label-sm" data-design-text-token="label-sm">TOP AKSIYA</span>
+                    <span class="text-label-md text-white/90 font-semibold" data-design-text-token="label-md">🍕 Bellissimo Pizza</span>
+                  </div>
+                  <h1 class="font-headline text-headline-lg sm:text-display-lg text-white text-balance" data-design-text-token="headline-lg" data-i18n="slide1_title">-30 000 so‘m birinchi buyurtmaga</h1>
+                  <p class="text-body-md text-white/90 max-w-prose" data-design-text-token="body-md" data-i18n="slide1_desc">70 000 so‘mdan yuqori ilk buyurtma uchun faqat Bellissimo Pizza ilovasida amal qiladi.</p>
+                  <div class="flex flex-wrap items-center gap-3 pt-2">
+                    <span class="font-code text-code-md bg-white text-[#990F0C] px-4 py-2 rounded-md border border-dashed border-[#990F0C] font-bold" data-design-text-token="code-md">ASADBEK30</span>
+                    <button type="button" onclick="copyCode(&#39;ASADBEK30&#39;, this)" class="px-5 py-2 rounded-md bg-accent text-on-accent font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+                      <span data-design-text-token="label-lg" data-i18n="btn_copy">Nusxalash</span>
+                    </button>
+                    <a href="https://bp.uz/app" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-md bg-white/15 hover:bg-white/25 text-white font-label text-label-lg transition-colors duration-state-change" data-i18n="btn_open">Ilovani yuklash</a>
+                  </div>
+                </div>
+                <div class="md:col-span-5 flex items-center justify-center">
+                  <div class="w-full max-w-[320px] aspect-[16/10] rounded-xl bg-white/10 border border-white/20 p-5 flex flex-col items-center justify-center text-center gap-2">
+                    <span class="text-5xl" aria-hidden="true">🍕</span>
+                    <span class="font-headline text-headline-md text-accent font-bold">-30 000 so‘m</span>
+                    <span class="text-body-sm text-white/85">Min. buyurtma: 70 000 so‘m</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Slide 2: Yandex Eats -->
+              <div class="banner-slide hidden grid grid-cols-1 md:grid-cols-12 items-center gap-6 p-6 sm:p-8 bg-gradient-to-br from-[#005F41] to-[#044731] text-white min-h-[240px]">
+                <div class="md:col-span-7 flex flex-col gap-3">
+                  <div class="flex items-center gap-2">
+                    <span class="px-3 py-1 rounded-full bg-accent text-on-accent font-label text-label-sm" data-design-text-token="label-sm">YANGI</span>
+                    <span class="font-label text-label-md text-white/90 font-semibold" data-design-text-token="label-md">🍽 Yandex Eats</span>
+                  </div>
+                  <h2 class="font-headline text-headline-lg sm:text-display-lg text-white text-balance" data-design-text-token="headline-lg" data-i18n="slide2_title">Taomlarga –45 000 so‘m chegirma!</h2>
+                  <p class="text-body-md text-white/90 max-w-prose" data-design-text-token="body-md" data-i18n="slide2_desc">120 000 so‘mdan yuqori birinchi buyurtmaga. Do‘konlar uchun: UZR4BN (–35 000 so‘m).</p>
+                  <div class="flex flex-wrap items-center gap-3 pt-2">
+                    <span class="font-code text-code-md bg-white text-[#005F41] px-4 py-2 rounded-md border border-dashed border-[#005F41] font-bold" data-design-text-token="code-md">UKNI73</span>
+                    <button type="button" onclick="copyCode(&#39;UKNI73&#39;, this)" class="px-5 py-2 rounded-md bg-accent text-on-accent font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+                      <span data-design-text-token="label-lg" data-i18n="btn_copy">Nusxalash</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="md:col-span-5 flex items-center justify-center">
+                  <div class="w-full max-w-[320px] aspect-[16/10] rounded-xl bg-white/10 border border-white/20 p-5 flex flex-col items-center justify-center text-center gap-2">
+                    <span class="text-5xl" aria-hidden="true">🌯</span>
+                    <span class="font-headline text-headline-md text-accent font-bold">-45 000 so‘m</span>
+                    <span class="text-body-sm text-white/85">Yandex Go • Taomlar</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Slide 3: WB Taxi -->
+              <div class="banner-slide hidden grid grid-cols-1 md:grid-cols-12 items-center gap-6 p-6 sm:p-8 bg-gradient-to-br from-[#4C1D95] to-[#2E1065] text-white min-h-[240px]">
+                <div class="md:col-span-7 flex flex-col gap-3">
+                  <div class="flex items-center gap-2">
+                    <span class="px-3 py-1 rounded-full bg-accent text-on-accent font-label text-label-sm" data-design-text-token="label-sm">TRANSPORT</span>
+                    <span class="text-label-md text-white/90 font-semibold" data-design-text-token="label-md">🚕 WB Taxi</span>
+                  </div>
+                  <h2 class="font-headline text-headline-lg sm:text-display-lg text-white text-balance" data-design-text-token="headline-lg" data-i18n="slide3_title">Birinchi safarga 20 000 so‘m chegirma</h2>
+                  <p class="text-body-md text-white/90 max-w-prose" data-design-text-token="body-md" data-i18n="slide3_desc">Promokodni WB Taxi ilovasida kiriting va 20 000 tarvuz (= 20 000 so‘m) bonus oling.</p>
+                  <div class="flex flex-wrap items-center gap-3 pt-2">
+                    <span class="font-code text-code-md bg-white text-[#4C1D95] px-4 py-2 rounded-md border border-dashed border-[#4C1D95] font-bold" data-design-text-token="code-md">51E7cNLC5YVKA</span>
+                    <button type="button" onclick="copyCode(&#39;51E7cNLC5YVKA&#39;, this)" class="px-5 py-2 rounded-md bg-accent text-on-accent font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+                      <span data-design-text-token="label-lg" data-i18n="btn_copy">Nusxalash</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="md:col-span-5 flex items-center justify-center">
+                  <div class="w-full max-w-[320px] aspect-[16/10] rounded-xl bg-white/10 border border-white/20 p-5 flex flex-col items-center justify-center text-center gap-2">
+                    <span class="text-5xl" aria-hidden="true">🚕</span>
+                    <span class="font-headline text-headline-md text-accent font-bold">20 000 so‘m</span>
+                    <span class="text-body-sm text-white/85">1 tarvuz = 1 so‘m</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Slide 4: JET Samokat -->
+              <div class="banner-slide hidden grid grid-cols-1 md:grid-cols-12 items-center gap-6 p-6 sm:p-8 bg-gradient-to-br from-[#0284C7] to-[#0369A1] text-white min-h-[240px]">
+                <div class="md:col-span-7 flex flex-col gap-3">
+                  <div class="flex items-center gap-2">
+                    <span class="px-3 py-1 rounded-full bg-accent text-on-accent font-label text-label-sm" data-design-text-token="label-sm">SAMOKAT</span>
+                    <span class="text-label-md text-white/90 font-semibold" data-design-text-token="label-md">🛴 JET</span>
+                  </div>
+                  <h2 class="font-headline text-headline-lg sm:text-display-lg text-white text-balance" data-design-text-token="headline-lg" data-i18n="slide4_title">Birinchi sayohatingizga 50% chegirma</h2>
+                  <p class="text-body-md text-white/90 max-w-prose" data-design-text-token="body-md" data-i18n="slide4_desc">JET ilovasida ro‘yxatdan o‘ting, promo kodni kiriting va 50% gacha tejang!</p>
+                  <div class="flex flex-wrap items-center gap-3 pt-2">
+                    <span class="font-code text-code-md bg-white text-[#0369A1] px-4 py-2 rounded-md border border-dashed border-[#0369A1] font-bold" data-design-text-token="code-md">EUGHWF</span>
+                    <button type="button" onclick="copyCode(&#39;EUGHWF&#39;, this)" class="px-5 py-2 rounded-md bg-accent text-on-accent font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+                      <span data-design-text-token="label-lg" data-i18n="btn_copy">Nusxalash</span>
+                    </button>
+                    <a href="https://jetshr.onelink.me/s6Xh/jetinvite" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-md bg-white/15 hover:bg-white/25 text-white font-label text-label-lg transition-colors duration-state-change" data-i18n="btn_open">Ilovani yuklash</a>
+                  </div>
+                </div>
+                <div class="md:col-span-5 flex items-center justify-center">
+                  <div class="w-full max-w-[320px] aspect-[16/10] rounded-xl bg-white/10 border border-white/20 p-5 flex flex-col items-center justify-center text-center gap-2">
+                    <span class="text-5xl" aria-hidden="true">🛴</span>
+                    <span class="font-headline text-headline-md text-accent font-bold">-50% CHEGIRMA</span>
+                    <span class="text-body-sm text-white/85">Ilk safar uchun</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slider Controls & Dots -->
+            <div class="flex items-center justify-between px-6 py-3 bg-light-surface-container-lowest dark:bg-dark-surface-container border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <div class="flex items-center gap-2" id="banner-dots">
+                <button type="button" onclick="goToSlide(0)" aria-label="1-slayd" class="banner-dot w-6 h-2 rounded-full bg-light-primary dark:bg-dark-primary transition-all duration-state-change"></button>
+                <button type="button" onclick="goToSlide(1)" aria-label="2-slayd" class="banner-dot w-2 h-2 rounded-full bg-light-outline-variant dark:bg-dark-outline-variant transition-all duration-state-change"></button>
+                <button type="button" onclick="goToSlide(2)" aria-label="3-slayd" class="banner-dot w-2 h-2 rounded-full bg-light-outline-variant dark:bg-dark-outline-variant transition-all duration-state-change"></button>
+                <button type="button" onclick="goToSlide(3)" aria-label="4-slayd" class="banner-dot w-2 h-2 rounded-full bg-light-outline-variant dark:bg-dark-outline-variant transition-all duration-state-change"></button>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="prevSlide()" aria-label="Oldingi slayd" class="w-8 h-8 rounded-full border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high">
+                  <span class="material-symbols-outlined text-[18px]">chevron_left</span>
+                </button>
+                <button type="button" onclick="nextSlide()" aria-label="Keyingi slayd" class="w-8 h-8 rounded-full border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high">
+                  <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Category Filters & Section Heading -->
+          <section id="categories" class="flex flex-col gap-4">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md" data-i18n="section_title">Barcha promokodlar</h2>
+              <span id="results-count" class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">9 ta faol promokod</span>
+            </div>
+
+            <div class="flex items-center gap-2.5 overflow-x-auto pb-1" role="tablist" aria-label="Kategoriyalar">
+              <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" onclick="filterCategory(&#39;Barchasi&#39;, this)" class="category-chip shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md transition-colors duration-state-change">
+                <span data-design-text-token="label-md" data-i18n="cat_all">Barchasi</span>
+              </button>
+              <button data-component-id="chip-filter-idle" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" onclick="filterCategory(&#39;Yangi&#39;, this)" class="category-chip shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">bolt</span>
+                <span data-design-text-token="label-md" data-i18n="cat_new">Yangi</span>
+              </button>
+              <button data-component-id="chip-filter-idle" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" onclick="filterCategory(&#39;Taom&#39;, this)" class="category-chip shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+                <span data-design-text-token="label-md" data-i18n="cat_food">Taom</span>
+              </button>
+              <button data-component-id="chip-filter-idle" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" onclick="filterCategory(&#39;Transport&#39;, this)" class="category-chip shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+                <span data-design-text-token="label-md" data-i18n="cat_transport">Transport</span>
+              </button>
+              <button data-component-id="chip-filter-idle" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" onclick="filterCategory(&#39;Marketpleys&#39;, this)" class="category-chip shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+                <span data-design-text-token="label-md" data-i18n="cat_market">Marketpleys</span>
+              </button>
+              <button data-component-id="chip-filter-idle" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" onclick="filterCategory(&#39;Bank&#39;, this)" class="category-chip shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+                <span data-design-text-token="label-md" data-i18n="cat_bank">Bank va Keshbek</span>
+              </button>
+              <button data-component-id="chip-filter-idle" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" onclick="filterCategory(&#39;Raqamli&#39;, this)" class="category-chip shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+                <span data-design-text-token="label-md" data-i18n="cat_digital">Raqamli xizmat</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Promo Code Cards Grid -->
+          <section aria-label="Promokodlar ro‘yxati">
+            <div id="promo-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 items-stretch">
+              <!-- Cards rendered by JS from Supabase-ready dataset -->
+            </div>
+            <div id="empty-state" hidden class="bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-10 text-center">
+              <span class="material-symbols-outlined text-[40px] text-light-on-surface-variant dark:text-dark-on-surface-variant mb-2">search_off</span>
+              <h3 class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface mb-1" data-design-text-token="headline-sm">Hech narsa topilmadi</h3>
+              <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mb-4" data-design-text-token="body-md">Boshqa brend nomi yoki kategoriyani tanlab ko‘ring.</p>
+              <button type="button" onclick="resetFilters()" class="px-4 py-2 rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md">
+                <span data-design-text-token="label-md">Filtrlarni tozalash</span>
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Kirish Modal -->
+  <dialog id="login-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="login-modal-title" class="w-full max-w-md rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant p-6 backdrop:bg-black/50">
+    <header class="flex items-start justify-between gap-4 mb-5">
+      <div>
+        <h2 id="login-modal-title" class="font-headline text-headline-sm" data-design-text-token="headline-sm">Hisobga kirish</h2>
+        <p class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Sevimli promokodlarni saqlash uchun Supabase Auth orqali kiring.</p>
+      </div>
+      <button type="button" onclick="document.getElementById(&#39;login-modal&#39;).close()" aria-label="Yopish" class="p-1.5 rounded-full hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high">
+        <span class="material-symbols-outlined text-[20px]">close</span>
+      </button>
+    </header>
+    <form onsubmit="event.preventDefault(); document.getElementById(&#39;login-modal&#39;).close();" class="space-y-4">
+      <div>
+        <label class="block font-label text-label-md mb-1.5" data-design-text-token="label-md">Elektron pochta</label>
+        <input type="email" required placeholder="ism@example.uz" class="w-full rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant px-3.5 py-2 text-body-md focus:border-light-primary focus:ring-0">
+      </div>
+      <div>
+        <label class="block font-label text-label-md mb-1.5" data-design-text-token="label-md">Parol</label>
+        <input type="password" required placeholder="••••••••" class="w-full rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant px-3.5 py-2 text-body-md focus:border-light-primary focus:ring-0">
+      </div>
+      <footer class="flex items-center justify-end gap-3 pt-2">
+        <button type="button" onclick="document.getElementById(&#39;login-modal&#39;).close()" class="px-4 py-2 rounded-md font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container">
+          <span data-design-text-token="label-lg">Bekor qilish</span>
+        </button>
+        <button type="submit" class="px-5 py-2 rounded-md font-label text-label-lg bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary">
+          <span data-design-text-token="label-lg">Kirish</span>
+        </button>
+      </footer>
+    </form>
+  </dialog>
+
+  <script>
+    const DEFAULT_PROMOS = [
+      { id: 1, brand: 'Bellissimo Pizza', initial: '🍕', category: 'Taom', isNew: true, discount: '-30 000 so‘m', title: '70 000 so‘mdan yuqori ilk buyurtmaga -30 000 so‘m chegirma (faqat ilovada)', code: 'ASADBEK30', url: 'https://bp.uz/app', region: 'Butun O‘zbekiston', expires: '31.12.2026' },
+      { id: 2, brand: 'Yandex Eats', initial: '🍽', category: 'Taom', isNew: true, discount: '-45 000 so‘m', title: '120 000 so‘mdan yuqori birinchi buyurtmaga –45 000 so‘m (Do‘konlar: UZR4BN –35 000 so‘m)', code: 'UKNI73', url: '', region: 'Toshkent, Samarqand', expires: '31.12.2026' },
+      { id: 3, brand: 'WB Taxi', initial: '🚕', category: 'Transport', isNew: true, discount: '-20 000 so‘m', title: 'Birinchi safaringizga 20 000 so‘mgacha chegirma (20 000 tarvuz = 20 000 so‘m)', code: '51E7cNLC5YVKA', url: '', region: 'Butun O‘zbekiston', expires: '31.12.2026' },
+      { id: 4, brand: 'Yandex Lavka', initial: '🛒', category: 'Taom', isNew: true, discount: '-55%', title: 'Birinchi buyurtmangizga 55% chegirma (70 000 so‘mgacha, bank kartasi orqali)', code: 'NUR36729', url: 'https://lavkauz.prfl.me/Promokodchi_uz/1rcht2', region: 'Toshkent', expires: '31.12.2026' },
+      { id: 5, brand: 'Yandex Plus', initial: '✨', category: 'Raqamli', isNew: true, discount: '30 kun bepul', title: '30 kunlik bepul obuna: Music, Kinopoisk, Books va Yandex Go keshbek', code: '59YSJSFJ68', url: 'https://ypls-eats.prfl.me/Uzum_Eats_Promokodlar/74o14u', region: 'Butun O‘zbekiston', expires: '31.12.2026' },
+      { id: 6, brand: 'JET', initial: '🛴', category: 'Transport', isNew: true, discount: '-50%', title: 'JET samokatlarida birinchi sayohatingizga 50% chegirma', code: 'EUGHWF', url: 'https://jetshr.onelink.me/s6Xh/jetinvite', region: 'Toshkent', expires: '31.12.2026' },
+      { id: 7, brand: 'Dodo Pizza', initial: '🍕', category: 'Taom', isNew: false, discount: '-30%', title: 'Birinchi buyurtmangizga -30% chegirma (faqat ilova orqali)', code: 'DODO30', url: '', region: 'Butun O‘zbekiston', expires: '31.12.2026' },
+      { id: 8, brand: 'TBC Bank', initial: '🏦', category: 'Bank', isNew: true, discount: '50 000 so‘m', title: 'Salom Card buyurtma qilib 300 000 so‘m xarid qiling va 50 000 so‘m bonus oling', code: 'VSD878B919', url: 'https://app.tbcbank.uz/SfqR/1zkhgk19', region: 'Butun O‘zbekiston', expires: '31.12.2026' },
+      { id: 9, brand: 'SQB Bank', initial: '🏦', category: 'Bank', isNew: false, discount: 'Bonus', title: 'SQB Mobile ilovasini yuklab olib promokod kiriting va barcha qulayliklardan foydalaning', code: '6IQTTMF', url: 'https://mobile.sqb.uz/api/page/referral?id=6I1QTTMF', region: 'Butun O‘zbekiston', expires: '31.12.2026' },
+      { id: 10, brand: 'Payme Plus', initial: '💳', category: 'Bank', isNew: true, discount: '30 kun bepul', title: '5 mln so‘mgacha 0% komissiya, 1% keshbek, Yandex Go’da 10% gacha keshbek', code: '', url: 'https://paymeuz.onelink.me/raWU/r/?invite=R8R5X7Z', region: 'Butun O‘zbekiston', expires: '31.12.2026' },
+      { id: 11, brand: 'Uzum Bank', initial: '🏦', category: 'Bank', isNew: false, discount: '7% keshbek', title: 'Korzinkaʼdan Uzum karta bilan to‘lab har bir xariddan 7% keshbek oling', code: '', url: 'https://b.2u.uz/ref?c=50&a=paVA84yvAa', region: 'Butun O‘zbekiston', expires: '31.12.2026' },
+      { id: 12, brand: 'Uzum Market', initial: '🛒', category: 'Marketpleys', isNew: false, discount: '30% gacha', title: 'Bepul Uzum karta orqali Uzum Marketda 30% gacha chegirma va 10% gacha keshbek', code: '', url: 'https://b.2u.uz/ref?c=50&a=paVA84yvAa', region: 'Butun O‘zbekiston', expires: '31.12.2026' },
+      { id: 13, brand: 'Uzum Tezkor', initial: '🚀', category: 'Taom', isNew: false, discount: 'Bepul yetkazish', title: '60 000 so‘mdan yuqori xaridga bepul yetkazish va Uzum karta bilan 5% chegirma', code: 'BEPUL', url: 'https://b.2u.uz/ref?c=50&a=paVA84yvAa', region: 'Butun O‘zbekiston', expires: '31.12.2026' },
+      { id: 14, brand: 'Listee', initial: '🚚', category: 'Marketpleys', isNew: true, discount: '-90%', title: 'Dastlabki 3 ta yetkazib berish 1 so‘mdan, birinchi e’lonni ilgari surishga 90% chegirma', code: 'AFF4AKQ5', url: 'https://listee.prfl.me/Promokodchi_uz/jeyffy', region: 'Butun O‘zbekiston', expires: '31.12.2026' },
+      { id: 15, brand: 'Yodla', initial: '🚗', category: 'Raqamli', isNew: false, discount: '-10%', title: 'YHQ testlariga tayyorlanish uchun Yodla Pro’ga 10% chegirma', code: 'ASADBEK10', url: 'https://yodla-app.uz/app/buy-pro?promo=ASADBEK10', region: 'Butun O‘zbekiston', expires: '31.12.2026' },
+      { id: 16, brand: 'Rizo Go', initial: '🚕', category: 'Transport', isNew: false, discount: '10 000 ball', title: 'Ilovani yuklab olib 30 kun ichida birinchi safaringizni qiling — 10 000 ball bonus', code: '', url: 'https://go.rizo.uz/r/w69jkvzc', region: 'Butun O‘zbekiston', expires: '31.12.2026' },
+      { id: 17, brand: 'Beeline Internet Paketlari', initial: '🌐', category: 'Raqamli', isNew: false, discount: 'Maxsus narx', title: '7 kunlik va 30 kunlik hamyonbop internet paketlari (Telegram guruh)', code: '', url: 'https://t.me/beeline_internet_paketlar', region: 'Butun O‘zbekiston', expires: 'Cheklanmagan' },
+      { id: 18, brand: 'Pul ishlash (Uzum)', initial: '💵', category: 'Bank', isNew: false, discount: '40 000 so‘m', title: 'Do‘stlaringizga bepul Uzum karta tavsiya qilib har bir karta uchun 40 000 so‘mgacha bonus oling', code: '', url: 'https://telegram.me/UzumBankRbot?start=paVA84yvAa', region: 'Butun O‘zbekiston', expires: 'Cheklanmagan' },
+      { id: 19, brand: 'Coca-Cola Aksiya', initial: '🚗', category: 'Marketpleys', isNew: true, discount: 'Jetour yutug‘i', title: 'Tillarang qopqoq ostidagi kodlarni ro‘yxatdan o‘tkazib 10 ta Jetour avtomobili o‘yinida qatnashing', code: '', url: 'https://t.me/uzcocacolabot?start=ref_899582825', region: 'Butun O‘zbekiston', expires: '31.12.2026' },
+      { id: 20, brand: 'CS2 Skinlar', initial: '🎮', category: 'Raqamli', isNew: false, discount: 'Bepul skin', title: 'Telegram ilovasida topshiriqlarni bajaring va har kuni bepul CS2 skinlarini oling', code: '', url: 'https://t.me/cs_shot_bot/app?startapp=ref_82d1e381-4b34-4034-8e87-8a2144a06d5b', region: 'Butun O‘zbekiston', expires: 'Cheklanmagan' }
+    ];
+
+    let PROMOS = [...DEFAULT_PROMOS];
+    let BRAND_COUNTS = [];
+
+    const I18N = {
+      uz: {
+        nav_home: "Bosh sahifa", nav_categories: "Kategoriyalar", nav_partner: "Hamkorlik", nav_admin: "Admin panel",
+        socials_label: "Aloqa", theme_light: "Yorug‘", theme_dark: "Tungi",
+        section_title: "Barcha promokodlar", cat_all: "Barchasi", cat_new: "Yangi",
+        cat_food: "Taom", cat_transport: "Transport", cat_market: "Marketpleys", cat_bank: "Bank va Keshbek", cat_digital: "Raqamli xizmat",
+        btn_copy: "Nusxalash", btn_open: "Ilovani yuklash", btn_go: "O‘tish", btn_claim: "Chegirmani olish", copied: "Nusxalandi!",
+        slide1_title: "-30 000 so‘m birinchi buyurtmaga",
+        slide1_desc: "70 000 so‘mdan yuqori ilk buyurtma uchun faqat Bellissimo Pizza ilovasida amal qiladi.",
+        slide2_title: "Taomlarga –45 000 so‘m chegirma!",
+        slide2_desc: "120 000 so‘mdan yuqori birinchi buyurtmaga. Do‘konlar uchun: UZR4BN (–35 000 so‘m).",
+        slide3_title: "Birinchi safarga 20 000 so‘m chegirma",
+        slide3_desc: "Promokodni WB Taxi ilovasida kiriting va 20 000 tarvuz (= 20 000 so‘m) bonus oling.",
+        slide4_title: "Birinchi sayohatingizga 50% chegirma",
+        slide4_desc: "JET ilovasida ro‘yxatdan o‘ting, promo kodni kiriting va 50% gacha tejang!"
+      },
+      ru: {
+        nav_home: "Главная", nav_categories: "Категории", nav_partner: "Сотрудничество", nav_admin: "Админ панель",
+        socials_label: "Контакты", theme_light: "Светлая", theme_dark: "Тёмная",
+        section_title: "Все промокоды", cat_all: "Все", cat_new: "Новые",
+        cat_food: "Еда", cat_transport: "Транспорт", cat_market: "Маркетплейс", cat_bank: "Банки и Кешбэк", cat_digital: "Цифровые",
+        btn_copy: "Копировать", btn_open: "Скачать", btn_go: "Перейти", btn_claim: "Получить скидку", copied: "Скопировано!",
+        slide1_title: "-30 000 сум на первый заказ",
+        slide1_desc: "Действует при первом заказе от 70 000 сум только в приложении Bellissimo Pizza.",
+        slide2_title: "Скидка –45 000 сум на еду!",
+        slide2_desc: "На первый заказ от 120 000 сум. Для магазинов: UZR4BN (–35 000 сум).",
+        slide3_title: "Скидка 20 000 сум на первую поездку",
+        slide3_desc: "Введите промокод в WB Taxi и получите 20 000 арбузов (= 20 000 сум).",
+        slide4_title: "Скидка 50% на первую поездку",
+        slide4_desc: "Зарегистрируйтесь в JET, введите промокод и сэкономьте до 50%!"
+      }
+    };
+
+    let currentLang = 'uz';
+    let activeCategory = 'Barchasi';
+    let searchQuery = '';
+    let currentSlide = 0;
+
+    const BRAND_META = {
+      'bellissimo': { domain: 'bellissimo.uz', bg: '#FEE2E2', icon: '🍕' },
+      'yandex eats': { domain: 'eda.yandex.uz', bg: '#FEF3C7', icon: '🍽' },
+      'yandex lavka': { domain: 'lavka.yandex.uz', bg: '#DBEAFE', icon: '🛒' },
+      'yandex plus': { domain: 'plus.yandex.uz', bg: '#EDE9FE', icon: '✨' },
+      'wb taxi': { domain: 'wildberries.ru', bg: '#F3E8FF', icon: '🚕' },
+      'jet': { domain: 'jetshr.com', bg: '#E0F2FE', icon: '🛴' },
+      'dodo': { domain: 'dodopizza.uz', bg: '#FFEDD5', icon: '🍕' },
+      'tbc': { domain: 'tbcbank.uz', bg: '#CCFBF1', icon: '🏦' },
+      'sqb': { domain: 'sqb.uz', bg: '#E0E7FF', icon: '🏦' },
+      'payme': { domain: 'payme.uz', bg: '#CFFAFE', icon: '💳' },
+      'uzum': { domain: 'uzum.uz', bg: '#EDE9FE', icon: '🟣' },
+      'listee': { domain: 'listee.uz', bg: '#FCE7F3', icon: '🚚' },
+      'yodla': { domain: 'yodla-app.uz', bg: '#DBEAFE', icon: '🚗' },
+      'rizo': { domain: 'rizo.uz', bg: '#FEF9C3', icon: '🚕' },
+      'beeline': { domain: 'beeline.uz', bg: '#FEF08A', icon: '🌐' },
+      'coca-cola': { domain: 'coca-cola.com', bg: '#FEE2E2', icon: '🥤' },
+      'cs2': { domain: 'counter-strike.net', bg: '#F1F5F9', icon: '🎮' }
+    };
+
+    function getBrandLogoHtml(p) {
+      const name = (p.brand || '').toLowerCase();
+      let meta = null;
+      for (const key of Object.keys(BRAND_META)) {
+        if (name.includes(key)) { meta = BRAND_META[key]; break; }
+      }
+      const logoSrc = p.logo_url || (meta ? `https://www.google.com/s2/favicons?domain=${meta.domain}&sz=128` : '');
+      const bg = meta ? meta.bg : '#E5E9E4';
+      const fallback = meta ? meta.icon : (p.initial || '?');
+
+      if (logoSrc) {
+        return `<div class="w-11 h-11 rounded-md border border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex items-center justify-center overflow-hidden shrink-0 p-1" style="background:${bg}">
+          <img src="${logoSrc}" alt="${p.brand}" loading="lazy" class="w-full h-full object-contain rounded-sm" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+          <span style="display:none" class="w-full h-full items-center justify-center text-lg">${fallback}</span>
+        </div>`;
+      }
+      return `<div class="w-11 h-11 rounded-md bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container flex items-center justify-center font-headline text-headline-sm shrink-0">${fallback}</div>`;
+    }
+
+    function renderPromos() {
+      const grid = document.getElementById('promo-grid');
+      const empty = document.getElementById('empty-state');
+      const countEl = document.getElementById('results-count');
+
+      const filtered = PROMOS.filter(p => {
+        const matchCat = activeCategory === 'Barchasi' || (activeCategory === 'Yangi' ? p.isNew : p.category === activeCategory);
+        const q = searchQuery.trim().toLowerCase();
+        const matchSearch = !q || p.brand.toLowerCase().includes(q) || (p.code || '').toLowerCase().includes(q) || (p.title || '').toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      countEl.textContent = currentLang === 'uz' ? `${filtered.length} ta faol promokod` : `${filtered.length} активных промокодов`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.hidden = false;
+        return;
+      }
+      empty.hidden = true;
+
+      grid.innerHTML = filtered.map(p => `
+        <article
+          data-component-id="card-action"
+          data-component-type="card"
+          data-component-variant="action"
+          class="h-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-5 flex flex-col justify-between gap-4 transition-colors duration-state-change hover:border-light-primary dark:hover:border-dark-primary"
+        >
+          <header class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-3">
+              ${getBrandLogoHtml(p)}
+              <div>
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">${p.brand}</h3>
+                <p class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">${p.category}</p>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-accent text-on-accent font-label text-label-sm tabular-nums shrink-0" data-design-text-token="label-sm">${p.discount}</span>
+          </header>
+
+          <div class="flex flex-col gap-2">
+            <p class="text-body-md text-light-on-surface dark:text-dark-on-surface text-pretty" data-design-text-token="body-md">${p.title}</p>
+            <div class="flex flex-wrap items-center gap-3 text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <span class="inline-flex items-center gap-1">
+                <span class="material-symbols-outlined text-[15px]">location_on</span>
+                <span data-design-text-token="body-sm">${p.region}</span>
+              </span>
+              <span class="inline-flex items-center gap-1 tabular-nums">
+                <span class="material-symbols-outlined text-[15px]">schedule</span>
+                <span data-design-text-token="body-sm">${p.expires}</span>
+              </span>
+            </div>
+          </div>
+
+          <footer class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-light-outline-variant dark:border-dark-outline-variant">
+            ${p.code ? `
+              <span class="font-code text-code-md text-light-primary dark:text-dark-primary bg-light-surface-container-low dark:bg-dark-surface-container-high px-3 py-1.5 rounded-md border border-dashed border-light-primary dark:border-dark-primary" data-design-text-token="code-md">${p.code}</span>
+              <div class="flex items-center gap-2">
+                ${p.url ? `<a href="${p.url}" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-md border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">${I18N[currentLang].btn_go}</a>` : ''}
+                <button type="button" onclick="copyCode('${p.code}', this)" class="px-4 py-2 rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change">
+                  <span data-design-text-token="label-md">${I18N[currentLang].btn_copy}</span>
+                </button>
+              </div>
+            ` : `
+              <a href="${p.url || '#'}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]">redeem</span>
+                <span>${I18N[currentLang].btn_claim}</span>
+              </a>
+            `}
+          </footer>
+        </article>
+      `).join('');
+    }
+
+    function handleLiveSearch(val) {
+      searchQuery = val;
+      const clearBtn = document.getElementById('search-clear-btn');
+      const dropdown = document.getElementById('live-search-dropdown');
+      const input = document.getElementById('live-search-input');
+      clearBtn.hidden = !val;
+
+      const q = val.trim().toLowerCase();
+      if (!q) {
+        dropdown.hidden = true;
+        input.setAttribute('aria-expanded', 'false');
+        renderPromos();
+        return;
+      }
+
+      const matches = BRAND_COUNTS.filter(b => b.brand.toLowerCase().includes(q));
+      if (matches.length > 0) {
+        dropdown.innerHTML = matches.map(m => `
+          <li role="option" onclick="selectBrandSuggestion('${m.brand}')" class="flex items-center justify-between px-3 py-2 rounded-md hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high cursor-pointer">
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-sm bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container flex items-center justify-center font-label text-label-sm">${m.brand[0]}</span>
+              <span class="text-body-md font-title text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">${m.brand}</span>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container text-label-sm tabular-nums" data-design-text-token="label-sm">${m.count} ta promokod</span>
+          </li>
+        `).join('');
+        dropdown.hidden = false;
+        input.setAttribute('aria-expanded', 'true');
+      } else {
+        dropdown.hidden = true;
+        input.setAttribute('aria-expanded', 'false');
+      }
+      renderPromos();
+    }
+
+    function selectBrandSuggestion(brand) {
+      const input = document.getElementById('live-search-input');
+      input.value = brand;
+      document.getElementById('live-search-dropdown').hidden = true;
+      searchQuery = brand;
+      renderPromos();
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('live-search-input');
+      input.value = '';
+      handleLiveSearch('');
+    }
+
+    function filterCategory(cat, btn) {
+      activeCategory = cat;
+      document.querySelectorAll('.category-chip').forEach(c => {
+        c.setAttribute('aria-pressed', 'false');
+        c.className = "category-chip shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high transition-colors duration-state-change";
+      });
+      btn.setAttribute('aria-pressed', 'true');
+      btn.className = "category-chip shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md transition-colors duration-state-change";
+      renderPromos();
+    }
+
+    function resetFilters() {
+      clearSearch();
+      const firstChip = document.querySelector('.category-chip');
+      if (firstChip) filterCategory('Barchasi', firstChip);
+    }
+
+    function copyCode(code, btn) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).catch(() => {});
+      }
+      const span = btn.querySelector('span');
+      const prev = span.textContent;
+      span.textContent = I18N[currentLang].copied;
+      setTimeout(() => { span.textContent = I18N[currentLang].btn_copy; }, 1600);
+    }
+
+    function goToSlide(idx) {
+      const slides = document.querySelectorAll('.banner-slide');
+      const dots = document.querySelectorAll('.banner-dot');
+      currentSlide = (idx + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle('hidden', i !== currentSlide));
+      dots.forEach((d, i) => {
+        d.classList.toggle('w-6', i === currentSlide);
+        d.classList.toggle('w-2', i !== currentSlide);
+        d.classList.toggle('bg-light-primary', i === currentSlide);
+        d.classList.toggle('dark:bg-dark-primary', i === currentSlide);
+        d.classList.toggle('bg-light-outline-variant', i !== currentSlide);
+      });
+    }
+    function nextSlide() { goToSlide(currentSlide + 1); }
+    function prevSlide() { goToSlide(currentSlide - 1); }
+    setInterval(nextSlide, 5000);
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      const uzBtn = document.getElementById('lang-uz-btn');
+      const ruBtn = document.getElementById('lang-ru-btn');
+      if (lang === 'uz') {
+        uzBtn.className = "px-3 py-1 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md transition-colors duration-state-change";
+        ruBtn.className = "px-3 py-1 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md transition-colors duration-state-change hover:text-light-on-surface";
+      } else {
+        ruBtn.className = "px-3 py-1 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md transition-colors duration-state-change";
+        uzBtn.className = "px-3 py-1 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md transition-colors duration-state-change hover:text-light-on-surface";
+      }
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (I18N[lang][key]) el.textContent = I18N[lang][key];
+      });
+      renderPromos();
+    }
+
+    function setTheme(mode) {
+      document.documentElement.classList.toggle('dark', mode === 'dark');
+      try { localStorage.setItem('promouz-theme', mode); } catch (e) {}
+    }
+
+    function toggleMobileSidebar(open) {
+      const sb = document.getElementById('app-sidebar');
+      const bd = document.getElementById('sidebar-backdrop');
+      sb.classList.toggle('-translate-x-full', !open);
+      bd.classList.toggle('hidden', !open);
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('[data-component-type="searchbar"]')) {
+        document.getElementById('live-search-dropdown').hidden = true;
+      }
+    });
+
+    function rebuildBrandCounts() {
+      const map = {};
+      PROMOS.forEach(p => {
+        map[p.brand] = map[p.brand] || { brand: p.brand, count: 0, category: p.category };
+        map[p.brand].count++;
+      });
+      BRAND_COUNTS = Object.values(map);
+    }
+
+    const BANNER_THEMES = {
+      red: 'from-[#990F0C] via-[#B91C1C] to-[#7F1D1D]',
+      green: 'from-[#005F41] to-[#044731]',
+      purple: 'from-[#4C1D95] to-[#2E1065]',
+      blue: 'from-[#0284C7] to-[#0369A1]',
+      dark: 'from-[#1F2937] to-[#111827]'
+    };
+
+    function renderDynamicBanners(banners) {
+      if (!banners || banners.length === 0) return;
+      const track = document.getElementById('banner-track');
+      const dots = document.getElementById('banner-dots');
+      if (!track || !dots) return;
+
+      track.innerHTML = banners.map((b, idx) => {
+        const bg = BANNER_THEMES[b.bg_theme] || BANNER_THEMES.red;
+        const rightContent = b.image_url
+          ? `<img src="${b.image_url}" alt="${b.brand}" class="w-full max-h-[220px] object-contain rounded-xl bg-black/10 p-1">`
+          : `<div class="w-full max-w-[320px] aspect-[16/10] rounded-xl bg-white/10 border border-white/20 p-5 flex flex-col items-center justify-center text-center gap-2">
+               <span class="font-headline text-headline-md text-accent font-bold">${b.brand}</span>
+               ${b.code ? `<span class="font-code text-body-md text-white/90">${b.code}</span>` : ''}
+             </div>`;
+        return `
+          <div class="banner-slide ${idx === 0 ? '' : 'hidden'} grid grid-cols-1 md:grid-cols-12 items-center gap-6 p-6 sm:p-8 bg-gradient-to-br ${bg} text-white min-h-[240px]">
+            <div class="md:col-span-7 flex flex-col gap-3">
+              <div class="flex items-center gap-2">
+                ${b.badge ? `<span class="px-3 py-1 rounded-full bg-accent text-on-accent font-label text-label-sm">${b.badge}</span>` : ''}
+                <span class="text-label-md text-white/90 font-semibold">${b.brand}</span>
+              </div>
+              <h2 class="font-headline text-headline-lg sm:text-display-lg text-white text-balance">${b.title}</h2>
+              ${b.description ? `<p class="text-body-md text-white/90 max-w-prose">${b.description}</p>` : ''}
+              <div class="flex flex-wrap items-center gap-3 pt-2">
+                ${b.code ? `<span class="font-code text-code-md bg-white text-[#181D1A] px-4 py-2 rounded-md border border-dashed border-black/30 font-bold">${b.code}</span>` : ''}
+                ${b.code ? `<button type="button" onclick="copyCode('${b.code}', this)" class="px-5 py-2 rounded-md bg-accent text-on-accent font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change"><span>${I18N[currentLang].btn_copy}</span></button>` : ''}
+                ${b.url ? `<a href="${b.url}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-md bg-white/15 hover:bg-white/25 text-white font-label text-label-lg transition-colors duration-state-change">${I18N[currentLang].btn_go}</a>` : ''}
+              </div>
+            </div>
+            <div class="md:col-span-5 flex items-center justify-center">
+              ${rightContent}
+            </div>
+          </div>`;
+      }).join('');
+
+      dots.innerHTML = banners.map((_, idx) => `
+        <button type="button" onclick="goToSlide(${idx})" aria-label="${idx + 1}-slayd" class="banner-dot ${idx === 0 ? 'w-6 bg-light-primary dark:bg-dark-primary' : 'w-2 bg-light-outline-variant dark:bg-dark-outline-variant'} h-2 rounded-full transition-all duration-state-change"></button>
+      `).join('');
+      currentSlide = 0;
+    }
+
+    async function loadPromos() {
+      rebuildBrandCounts();
+      renderPromos();
+
+      const hasSupabaseConfig = window.PK_CONFIG && PK_CONFIG.url && !PK_CONFIG.url.includes('YOUR-PROJECT') && PK_CONFIG.key && !PK_CONFIG.key.includes('YOUR-ANON');
+      if (!hasSupabaseConfig || typeof supabase === 'undefined') {
+        return;
+      }
+
+      try {
+        const sb = supabase.createClient(PK_CONFIG.url, PK_CONFIG.key);
+        // Admin linkni faqat tizimga kirgan adminga ko'rsatish
+        const { data: sessionData } = await sb.auth.getSession();
+        if (sessionData && sessionData.session) {
+          const adminLink = document.getElementById('admin-nav-link');
+          if (adminLink) adminLink.hidden = false;
+        }
+
+        const [promosRes, bannersRes] = await Promise.all([
+          sb.from('promos').select('*').eq('status', 'Faol').order('created_at', { ascending: false }),
+          sb.from('banners').select('*').eq('is_active', true).order('created_at', { ascending: false })
+        ]);
+
+        if (!promosRes.error && promosRes.data && promosRes.data.length > 0) {
+          PROMOS = promosRes.data.map(r => ({
+            id: r.id, brand: r.brand, initial: (r.brand || '?').charAt(0).toUpperCase(),
+            category: r.category, isNew: !!r.is_new, discount: r.discount, title: r.title,
+            code: r.code || '', url: r.url || '', logo_url: r.logo_url || '', region: r.region, expires: r.expires
+          }));
+          rebuildBrandCounts();
+          renderPromos();
+        }
+
+        if (!bannersRes.error && bannersRes.data && bannersRes.data.length > 0) {
+          renderDynamicBanners(bannersRes.data);
+        }
+      } catch (err) {
+        console.error('Supabase xatosi (lokal ma‘lumotlar ko‘rsatilmoqda):', err);
+      }
+    }
+
+    loadPromos();
+  </script>
+
+
+</body></html>
