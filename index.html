@@ -244,13 +244,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <!-- Live Search with Brand Suggestions & Promo Count -->
           <div class="relative flex-1 max-w-xl">
-            <form data-component-id="searchbar-with-suggestions" data-component-type="searchbar" data-component-variant="with-suggestions" role="search" onsubmit="event.preventDefault()" class="relative w-full">
-              <div class="flex items-center bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-full px-4 py-2 focus-within:border-light-primary dark:focus-within:border-dark-primary">
-                <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant dark:text-dark-on-surface-variant mr-2.5" aria-hidden="true">search</span>
-                <input id="live-search-input" type="search" aria-label="Brend yoki promokod qidirish" placeholder="Brend nomi yoki promokod qidiring (Uzum, Yandex...)" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="live-search-dropdown" oninput="handleLiveSearch(this.value)" onfocus="handleLiveSearch(this.value)" class="w-full bg-transparent border-none p-0 text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:ring-0">
-                <span id="search-clear-btn" hidden onclick="clearSearch()" class="cursor-pointer p-1 text-light-on-surface-variant hover:text-light-on-surface">
+            <form data-component-id="searchbar-with-suggestions" data-component-type="searchbar" data-component-variant="with-suggestions" role="search" onsubmit="event.preventDefault(); document.getElementById(&#39;live-search-dropdown&#39;).hidden = true;" class="relative w-full">
+              <div class="flex items-center bg-light-surface-container-lowest dark:bg-dark-surface-container border-2 border-light-primary/35 dark:border-dark-primary/35 rounded-full pl-4 pr-1.5 py-1.5 shadow-sm focus-within:border-light-primary dark:focus-within:border-dark-primary focus-within:shadow-md transition-all duration-state-change">
+                <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary mr-2.5" aria-hidden="true">search</span>
+                <input id="live-search-input" type="search" aria-label="Brend yoki promokod qidirish" placeholder="Do‘kon, brend yoki promokod qidiring (Uzum, Yandex...)" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="live-search-dropdown" oninput="handleLiveSearch(this.value)" onfocus="handleLiveSearch(this.value)" class="w-full bg-transparent border-none p-0 text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:ring-0">
+                <span id="search-clear-btn" hidden onclick="clearSearch()" class="cursor-pointer p-1 text-light-on-surface-variant hover:text-light-on-surface mr-1">
                   <span class="material-symbols-outlined text-[18px]">close</span>
                 </span>
+                <button type="submit" class="shrink-0 px-4 py-1.5 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md hover:opacity-90 transition-opacity duration-state-change" data-i18n="btn_search">Qidirish</button>
               </div>
 
               <!-- Live Search Dropdown -->
@@ -489,7 +490,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       { id: 2, brand: 'Yandex Eats', initial: '🍽', category: 'Taom', isNew: true, discount: '-45 000 so‘m', title: '120 000 so‘mdan yuqori birinchi buyurtmaga –45 000 so‘m (Do‘konlar: UZR4BN –35 000 so‘m)', code: 'UKNI73', url: '', region: 'Toshkent, Samarqand', expires: '31.12.2026' },
       { id: 3, brand: 'WB Taxi', initial: '🚕', category: 'Transport', isNew: true, discount: '-20 000 so‘m', title: 'Birinchi safaringizga 20 000 so‘mgacha chegirma (20 000 tarvuz = 20 000 so‘m)', code: '51E7cNLC5YVKA', url: '', region: 'Butun O‘zbekiston', expires: '31.12.2026' },
       { id: 4, brand: 'Yandex Lavka', initial: '🛒', category: 'Taom', isNew: true, discount: '-55%', title: 'Birinchi buyurtmangizga 55% chegirma (70 000 so‘mgacha, bank kartasi orqali)', code: 'NUR36729', url: 'https://lavkauz.prfl.me/Promokodchi_uz/1rcht2', region: 'Toshkent', expires: '31.12.2026' },
-      { id: 5, brand: 'Yandex Plus', initial: '✨', category: 'Raqamli', isNew: true, discount: '30 kun bepul', title: '30 kunlik bepul obuna: Music, Kinopoisk, Books va Yandex Go keshbek', code: '59YSJSFJ68', url: 'https://ypls-eats.prfl.me/Uzum_Eats_Promokodlar/74o14u', region: 'Butun O‘zbekiston', expires: '31.12.2026' },
+      { id: 5, brand: 'Yandex Plus', initial: '✨', category: 'Raqamli, Transport', isNew: true, discount: '30 kun bepul', title: '30 kunlik bepul obuna: Music, Kinopoisk, Books va Yandex Go keshbek', code: '59YSJSFJ68', url: 'https://ypls-eats.prfl.me/Uzum_Eats_Promokodlar/74o14u', region: 'Butun O‘zbekiston', expires: '31.12.2026' },
       { id: 6, brand: 'JET', initial: '🛴', category: 'Transport', isNew: true, discount: '-50%', title: 'JET samokatlarida birinchi sayohatingizga 50% chegirma', code: 'EUGHWF', url: 'https://jetshr.onelink.me/s6Xh/jetinvite', region: 'Toshkent', expires: '31.12.2026' },
       { id: 7, brand: 'Dodo Pizza', initial: '🍕', category: 'Taom', isNew: false, discount: '-30%', title: 'Birinchi buyurtmangizga -30% chegirma (faqat ilova orqali)', code: 'DODO30', url: '', region: 'Butun O‘zbekiston', expires: '31.12.2026' },
       { id: 8, brand: 'TBC Bank', initial: '🏦', category: 'Bank', isNew: true, discount: '50 000 so‘m', title: 'Salom Card buyurtma qilib 300 000 so‘m xarid qiling va 50 000 so‘m bonus oling', code: 'VSD878B919', url: 'https://app.tbcbank.uz/SfqR/1zkhgk19', region: 'Butun O‘zbekiston', expires: '31.12.2026' },
@@ -516,7 +517,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         socials_label: "Aloqa", theme_light: "Yorug‘", theme_dark: "Tungi",
         section_title: "Barcha promokodlar", cat_all: "Barchasi", cat_new: "Yangi",
         cat_food: "Taom", cat_transport: "Transport", cat_market: "Marketpleys", cat_bank: "Bank va Keshbek", cat_digital: "Raqamli xizmat",
-        btn_copy: "Nusxalash", btn_open: "Ilovani yuklash", btn_go: "O‘tish", btn_claim: "Chegirmani olish", copied: "Nusxalandi!",
+        btn_copy: "Nusxalash", btn_open: "Ilovani yuklash", btn_go: "O‘tish", btn_claim: "Chegirmani olish", btn_search: "Qidirish", copied: "Nusxalandi!",
         slide1_title: "-30 000 so‘m birinchi buyurtmaga",
         slide1_desc: "70 000 so‘mdan yuqori ilk buyurtma uchun faqat Bellissimo Pizza ilovasida amal qiladi.",
         slide2_title: "Taomlarga –45 000 so‘m chegirma!",
@@ -531,7 +532,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         socials_label: "Контакты", theme_light: "Светлая", theme_dark: "Тёмная",
         section_title: "Все промокоды", cat_all: "Все", cat_new: "Новые",
         cat_food: "Еда", cat_transport: "Транспорт", cat_market: "Маркетплейс", cat_bank: "Банки и Кешбэк", cat_digital: "Цифровые",
-        btn_copy: "Копировать", btn_open: "Скачать", btn_go: "Перейти", btn_claim: "Получить скидку", copied: "Скопировано!",
+        btn_copy: "Копировать", btn_open: "Скачать", btn_go: "Перейти", btn_claim: "Получить скидку", btn_search: "Найти", copied: "Скопировано!",
         slide1_title: "-30 000 сум на первый заказ",
         slide1_desc: "Действует при первом заказе от 70 000 сум только в приложении Bellissimo Pizza.",
         slide2_title: "Скидка –45 000 сум на еду!",
@@ -593,7 +594,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const countEl = document.getElementById('results-count');
 
       const filtered = PROMOS.filter(p => {
-        const matchCat = activeCategory === 'Barchasi' || (activeCategory === 'Yangi' ? p.isNew : p.category === activeCategory);
+        const cats = (p.category || '').split(',').map(c => c.trim());
+        const matchCat = activeCategory === 'Barchasi' || (activeCategory === 'Yangi' ? p.isNew : cats.includes(activeCategory));
         const q = searchQuery.trim().toLowerCase();
         const matchSearch = !q || p.brand.toLowerCase().includes(q) || (p.code || '').toLowerCase().includes(q) || (p.title || '').toLowerCase().includes(q);
         return matchCat && matchSearch;
@@ -813,15 +815,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (!track || !dots) return;
 
       track.innerHTML = banners.map((b, idx) => {
-        const bg = BANNER_THEMES[b.bg_theme] || BANNER_THEMES.red;
+        const isAuto = b.bg_theme && b.bg_theme.startsWith('auto:');
+        let bgClass = `bg-gradient-to-br ${BANNER_THEMES[b.bg_theme] || BANNER_THEMES.red}`;
+        let bgStyle = '';
+        if (isAuto) {
+          const parts = b.bg_theme.split(':');
+          if (parts.length >= 3) {
+            bgClass = '';
+            bgStyle = `style="background: linear-gradient(135deg, ${parts[1]}, ${parts[2]});"`;
+          }
+        }
         const rightContent = b.image_url
-          ? `<img src="${b.image_url}" alt="${b.brand}" class="w-full max-h-[220px] object-contain rounded-xl bg-black/10 p-1">`
+          ? `<img src="${b.image_url}" alt="${b.brand}" class="w-full max-h-[220px] object-contain rounded-xl shadow-md">`
           : `<div class="w-full max-w-[320px] aspect-[16/10] rounded-xl bg-white/10 border border-white/20 p-5 flex flex-col items-center justify-center text-center gap-2">
                <span class="font-headline text-headline-md text-accent font-bold">${b.brand}</span>
                ${b.code ? `<span class="font-code text-body-md text-white/90">${b.code}</span>` : ''}
              </div>`;
         return `
-          <div class="banner-slide ${idx === 0 ? '' : 'hidden'} grid grid-cols-1 md:grid-cols-12 items-center gap-6 p-6 sm:p-8 bg-gradient-to-br ${bg} text-white min-h-[240px]">
+          <div ${bgStyle} class="banner-slide ${idx === 0 ? '' : 'hidden'} grid grid-cols-1 md:grid-cols-12 items-center gap-6 p-6 sm:p-8 ${bgClass} text-white min-h-[240px]">
             <div class="md:col-span-7 flex flex-col gap-3">
               <div class="flex items-center gap-2">
                 ${b.badge ? `<span class="px-3 py-1 rounded-full bg-accent text-on-accent font-label text-label-sm">${b.badge}</span>` : ''}

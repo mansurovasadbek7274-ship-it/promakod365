@@ -362,17 +362,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div>
-          <label class="block font-label text-label-md mb-1" data-design-text-token="label-md">Kategoriya</label>
-          <select id="f-category" class="w-full rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant px-3 py-2 text-body-md">
-            <option value="Taom">Taom</option>
-            <option value="Transport">Transport</option>
-            <option value="Marketpleys">Marketpleys</option>
-            <option value="Bank">Bank</option>
-            <option value="Raqamli">Raqamli</option>
-          </select>
-        </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label class="block font-label text-label-md mb-1" data-design-text-token="label-md">Chegirma</label>
           <input id="f-discount" type="text" required placeholder="-25%" class="w-full rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant px-3 py-2 text-body-md">
@@ -383,6 +373,27 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <option value="Faol">Faol</option>
             <option value="Qoralama">Qoralama</option>
           </select>
+        </div>
+      </div>
+
+      <div>
+        <span class="block font-label text-label-md mb-1.5" data-design-text-token="label-md">Kategoriyalar (bir nechta tanlash mumkin)</span>
+        <div id="f-categories" class="flex flex-wrap gap-2">
+          <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-high text-body-sm cursor-pointer">
+            <input type="checkbox" name="f-cat" value="Taom"> <span>Taom</span>
+          </label>
+          <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-high text-body-sm cursor-pointer">
+            <input type="checkbox" name="f-cat" value="Transport"> <span>Transport</span>
+          </label>
+          <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-high text-body-sm cursor-pointer">
+            <input type="checkbox" name="f-cat" value="Marketpleys"> <span>Marketpleys</span>
+          </label>
+          <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-high text-body-sm cursor-pointer">
+            <input type="checkbox" name="f-cat" value="Bank"> <span>Bank</span>
+          </label>
+          <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-high text-body-sm cursor-pointer">
+            <input type="checkbox" name="f-cat" value="Raqamli"> <span>Raqamli</span>
+          </label>
         </div>
       </div>
 
@@ -440,13 +451,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
         <div>
           <label class="block font-label text-label-md mb-1">Fon rangi</label>
-          <select id="b-theme" class="w-full rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant px-3 py-2 text-body-md">
+          <select id="b-theme" onchange="toggleCustomColorPicker()" class="w-full rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant px-3 py-2 text-body-md">
+            <option value="auto">Avtomatik (rasmdan)</option>
+            <option value="custom">Qo‘lda rang tanlash</option>
             <option value="red">Qizil</option>
             <option value="green">Yashil</option>
             <option value="purple">Binafsha</option>
             <option value="blue">Ko‘k</option>
             <option value="dark">To‘q kulrang</option>
           </select>
+          <div id="b-custom-wrap" hidden class="mt-2 flex items-center gap-2">
+            <input id="b-custom-color" type="color" value="#6D28D9" class="w-10 h-9 rounded cursor-pointer border border-light-outline-variant">
+            <span class="text-body-sm text-light-on-surface-variant">Istalgan rangni tanlang</span>
+          </div>
         </div>
       </div>
       <div>
@@ -636,28 +653,47 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       `).join('');
     }
 
+    let autoBannerTheme = '';
+
     function openBannerModal(id = null) {
       const item = id ? bannerRows.find(b => b.id === id) : null;
       document.getElementById('banner-form').reset();
       document.getElementById('b-edit-id').value = item ? item.id : '';
+      autoBannerTheme = '';
       if (item) {
         document.getElementById('b-brand').value = item.brand || '';
         document.getElementById('b-badge').value = item.badge || '';
         document.getElementById('b-title').value = item.title || '';
         document.getElementById('b-desc').value = item.description || '';
         document.getElementById('b-code').value = item.code || '';
-        document.getElementById('b-theme').value = item.bg_theme || 'red';
+        if (item.bg_theme && item.bg_theme.startsWith('auto:')) {
+          autoBannerTheme = item.bg_theme;
+          document.getElementById('b-theme').value = 'auto';
+        } else if (item.bg_theme && item.bg_theme.startsWith('custom:')) {
+          document.getElementById('b-theme').value = 'custom';
+          document.getElementById('b-custom-color').value = item.bg_theme.split(':')[1] || '#6D28D9';
+        } else {
+          document.getElementById('b-theme').value = item.bg_theme || 'red';
+        }
+        toggleCustomColorPicker();
         document.getElementById('b-url').value = item.url || '';
         document.getElementById('b-image').value = item.image_url || '';
         updateBannerPreview(item.image_url || '');
         document.getElementById('b-active').checked = !!item.is_active;
         document.getElementById('banner-modal-title').textContent = 'Bannerni tahrirlash';
       } else {
+        document.getElementById('b-theme').value = 'auto';
+        toggleCustomColorPicker();
         updateBannerPreview('');
         document.getElementById('b-active').checked = true;
         document.getElementById('banner-modal-title').textContent = 'Yangi banner qo‘shish';
       }
       document.getElementById('banner-modal').showModal();
+    }
+
+    function toggleCustomColorPicker() {
+      const wrap = document.getElementById('b-custom-wrap');
+      if (wrap) wrap.hidden = document.getElementById('b-theme').value !== 'custom';
     }
 
     function updateBannerPreview(src) {
@@ -678,6 +714,39 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       updateBannerPreview('');
     }
 
+    function extractAutoThemeFromCanvas(canvas) {
+      try {
+        const w = 48, h = 48;
+        const small = document.createElement('canvas');
+        small.width = w; small.height = h;
+        const sctx = small.getContext('2d');
+        sctx.drawImage(canvas, 0, 0, w, h);
+        const data = sctx.getImageData(0, 0, w, h).data;
+        let rSum = 0, gSum = 0, bSum = 0, count = 0;
+        for (let i = 0; i < data.length; i += 4) {
+          const r = data[i], g = data[i + 1], b = data[i + 2], a = data[i + 3];
+          if (a < 128) continue;
+          const max = Math.max(r, g, b), min = Math.min(r, g, b);
+          // Oq va juda qora fonlarni chetlab, asosiy rangni olamiz
+          if (max > 235 && min > 220) continue;
+          if (max < 25) continue;
+          const weight = (max - min) > 30 ? 3 : 1;
+          rSum += r * weight; gSum += g * weight; bSum += b * weight; count += weight;
+        }
+        if (count === 0) return 'auto:#1F2937:#111827';
+        let r = Math.round(rSum / count), g = Math.round(gSum / count), b = Math.round(bSum / count);
+        // Oq matn yaxshi o'qilishi uchun rangni biroz to'qroq qilamiz
+        const lum = (0.299 * r + 0.587 * g + 0.114 * b);
+        const factor1 = lum > 130 ? 115 / lum : 0.92;
+        const c1 = [r, g, b].map(x => Math.max(18, Math.min(185, Math.round(x * factor1))));
+        const c2 = c1.map(x => Math.max(12, Math.round(x * 0.62)));
+        const toHex = arr => '#' + arr.map(x => x.toString(16).padStart(2, '0')).join('');
+        return `auto:${toHex(c1)}:${toHex(c2)}`;
+      } catch (e) {
+        return 'auto:#1F2937:#111827';
+      }
+    }
+
     function handleBannerImageFile(input) {
       const file = input.files && input.files[0];
       if (!file) return;
@@ -694,6 +763,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
           const compressed = canvas.toDataURL('image/jpeg', 0.82);
           document.getElementById('b-image').value = compressed;
+          autoBannerTheme = extractAutoThemeFromCanvas(canvas);
+          document.getElementById('b-theme').value = 'auto';
           updateBannerPreview(compressed);
         };
         img.src = e.target.result;
@@ -704,13 +775,25 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     async function saveBanner(e) {
       e.preventDefault();
       const id = document.getElementById('b-edit-id').value;
+      const selectedTheme = document.getElementById('b-theme').value;
+      let finalTheme = selectedTheme;
+      if (selectedTheme === 'auto') {
+        finalTheme = autoBannerTheme || 'purple';
+      } else if (selectedTheme === 'custom') {
+        const hex = document.getElementById('b-custom-color').value || '#6D28D9';
+        const r = Math.max(12, Math.round(parseInt(hex.slice(1, 3), 16) * 0.6));
+        const g = Math.max(12, Math.round(parseInt(hex.slice(3, 5), 16) * 0.6));
+        const b = Math.max(12, Math.round(parseInt(hex.slice(5, 7), 16) * 0.6));
+        const darker = '#' + [r, g, b].map(x => x.toString(16).padStart(2, '0')).join('');
+        finalTheme = `auto:${hex}:${darker}`;
+      }
       const payload = {
         brand: v('b-brand'),
         badge: v('b-badge') || 'TOP AKSIYA',
         title: v('b-title'),
         description: v('b-desc') || null,
         code: v('b-code').toUpperCase() || null,
-        bg_theme: document.getElementById('b-theme').value,
+        bg_theme: finalTheme,
         url: v('b-url') || null,
         image_url: v('b-image') || null,
         is_active: document.getElementById('b-active').checked
@@ -778,10 +861,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const item = id ? rows.find(r => r.id === id) : null;
       document.getElementById('promo-form').reset();
       document.getElementById('edit-id').value = item ? item.id : '';
+      document.querySelectorAll('input[name="f-cat"]').forEach(cb => { cb.checked = false; });
       if (item) {
         document.getElementById('f-brand').value = item.brand;
         document.getElementById('f-code').value = item.code || '';
-        document.getElementById('f-category').value = item.category;
+        const cats = (item.category || '').split(',').map(c => c.trim());
+        document.querySelectorAll('input[name="f-cat"]').forEach(cb => {
+          cb.checked = cats.includes(cb.value);
+        });
         document.getElementById('f-discount').value = item.discount;
         document.getElementById('f-status').value = item.status;
         document.getElementById('f-expires').value = item.expires || '';
@@ -802,8 +889,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       e.preventDefault();
       const id = document.getElementById('edit-id').value;
       const discount = v('f-discount'), brand = v('f-brand');
+      const selectedCats = Array.from(document.querySelectorAll('input[name="f-cat"]:checked')).map(cb => cb.value);
+      const categoryStr = selectedCats.length > 0 ? selectedCats.join(', ') : 'Marketpleys';
       const payload = {
-        brand, code: v('f-code').toUpperCase() || null, category: v('f-category'), discount,
+        brand, code: v('f-code').toUpperCase() || null, category: categoryStr, discount,
         status: v('f-status'), expires: v('f-expires'),
         title: v('f-title') || `${discount} — ${brand}`,
         url: v('f-url') || null,
