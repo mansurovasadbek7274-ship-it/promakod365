@@ -647,7 +647,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="font-code text-code-md text-light-primary dark:text-dark-primary bg-light-surface-container-low dark:bg-dark-surface-container-high px-3 py-1.5 rounded-md border border-dashed border-light-primary dark:border-dark-primary" data-design-text-token="code-md">${p.code}</span>
               <div class="flex items-center gap-2">
                 ${p.url ? `<a href="${p.url}" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-md border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">${I18N[currentLang].btn_go}</a>` : ''}
-                <button type="button" onclick="copyCode('${p.code}', this)" class="px-4 py-2 rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change">
+                <button type="button" onclick="copyCode('${p.code}', this, '${(p.brand || '').replace(/'/g, '')}')" class="px-4 py-2 rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change">
                   <span data-design-text-token="label-md">${I18N[currentLang].btn_copy}</span>
                 </button>
               </div>
@@ -695,6 +695,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         input.setAttribute('aria-expanded', 'false');
       }
       renderPromos();
+      scheduleSearchTrack(val);
+    }
+
+    let searchTrackTimer = null;
+    let lastTrackedSearch = '';
+    function scheduleSearchTrack(val) {
+      clearTimeout(searchTrackTimer);
+      const q = (val || '').trim();
+      if (q.length < 2 || q.toLowerCase() === lastTrackedSearch) return;
+      searchTrackTimer = setTimeout(() => {
+        lastTrackedSearch = q.toLowerCase();
+        trackEvent('search', q);
+      }, 1200);
     }
 
     function selectBrandSuggestion(brand) {
@@ -703,6 +716,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       document.getElementById('live-search-dropdown').hidden = true;
       searchQuery = brand;
       renderPromos();
+      trackEvent('search', brand);
     }
 
     function clearSearch() {
@@ -728,10 +742,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (firstChip) filterCategory('Barchasi', firstChip);
     }
 
-    function copyCode(code, btn) {
+    function copyCode(code, btn, brand = '') {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(code).catch(() => {});
       }
+      trackEvent('copy', brand ? `${brand} (${code})` : code);
       const span = btn.querySelector('span');
       const prev = span.textContent;
       span.textContent = I18N[currentLang].copied;
@@ -858,6 +873,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       currentSlide = 0;
     }
 
+    let sbClient = null;
+    function trackEvent(eventType, label = null) {
+      if (!sbClient) return;
+      try {
+        sbClient.from('analytics_events').insert({ event_type: eventType, label: label || null }).then(() => {}).catch(() => {});
+      } catch (e) {}
+    }
+
     async function loadPromos() {
       rebuildBrandCounts();
       renderPromos();
@@ -869,6 +892,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       try {
         const sb = supabase.createClient(PK_CONFIG.url, PK_CONFIG.key);
+        sbClient = sb;
+        try {
+          if (!sessionStorage.getItem('pk_visited')) {
+            sessionStorage.setItem('pk_visited', '1');
+            trackEvent('visit');
+          }
+        } catch (e) {}
         // Admin linkni faqat tizimga kirgan adminga ko'rsatish
         const { data: sessionData } = await sb.auth.getSession();
         if (sessionData && sessionData.session) {

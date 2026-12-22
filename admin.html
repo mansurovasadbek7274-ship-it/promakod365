@@ -182,6 +182,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="material-symbols-outlined text-[20px]">view_carousel</span>
             <span data-design-text-token="label-lg">Bannerlar</span>
           </button>
+          <button type="button" id="nav-stats-btn" onclick="switchAdminTab(&#39;stats&#39;)" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high font-label text-label-lg text-left transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">bar_chart</span>
+            <span data-design-text-token="label-lg">Statistika</span>
+          </button>
           <button type="button" onclick="document.getElementById(&#39;supabase-modal&#39;).showModal()" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high font-label text-label-lg text-left transition-colors duration-state-change">
             <span class="material-symbols-outlined text-[20px]">database</span>
             <span data-design-text-token="label-lg">Supabase sozlamalari</span>
@@ -267,7 +271,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Bugungi nusxalashlar</span>
                 <span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-[20px]">content_copy</span>
               </header>
-              <p class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="headline-lg">1 428</p>
+              <p id="kpi-today-copies" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="headline-lg">0</p>
             </article>
           </section>
 
@@ -329,6 +333,49 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <tbody id="banners-table-body" class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
                 </tbody>
               </table>
+            </div>
+          </section>
+
+          <!-- Statistics Section -->
+          <section id="stats-section" hidden aria-label="Statistika" class="flex flex-col gap-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <button type="button" id="stat-day-btn" onclick="setStatsPeriod(&#39;day&#39;)" class="px-4 py-1.5 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md">Bugun (Kunlik)</button>
+                <button type="button" id="stat-month-btn" onclick="setStatsPeriod(&#39;month&#39;)" class="px-4 py-1.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md">Oxirgi 30 kun (Oylik)</button>
+              </div>
+              <button type="button" onclick="loadStats()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md border border-light-outline-variant dark:border-dark-outline-variant text-body-sm hover:bg-light-surface-container-low">
+                <span class="material-symbols-outlined text-[16px]">refresh</span> Yangilash
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-5">
+                <span class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Tashriflar</span>
+                <p id="stat-visits" class="font-headline text-headline-lg mt-1 tabular-nums">0</p>
+              </div>
+              <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-5">
+                <span class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Nusxalashlar</span>
+                <p id="stat-copies" class="font-headline text-headline-lg mt-1 tabular-nums">0</p>
+              </div>
+              <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-5">
+                <span class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Qidiruvlar</span>
+                <p id="stat-searches" class="font-headline text-headline-lg mt-1 tabular-nums">0</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-5">
+                <h3 class="font-headline text-headline-sm mb-4">Eng ko‘p nusxalangan promokodlar</h3>
+                <ul id="stat-top-copies" class="space-y-3 text-body-md">
+                  <li class="text-light-on-surface-variant">Ma‘lumot yuklanmoqda...</li>
+                </ul>
+              </div>
+              <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-5">
+                <h3 class="font-headline text-headline-sm mb-4">Eng ko‘p qidirilgan so‘zlar</h3>
+                <ul id="stat-top-searches" class="space-y-3 text-body-md">
+                  <li class="text-light-on-surface-variant">Ma‘lumot yuklanmoqda...</li>
+                </ul>
+              </div>
             </div>
           </section>
 
@@ -609,18 +656,93 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         discount: r.discount, expires: r.expires, status: r.status, title: r.title, url: r.url || '', logo_url: r.logo_url || '', region: r.region, is_new: r.is_new }));
       renderTable();
       loadBanners();
+      loadStats();
     }
 
     function switchAdminTab(tab) {
       const isPromos = tab === 'promos';
+      const isBanners = tab === 'banners';
+      const isStats = tab === 'stats';
       document.getElementById('promos-section').hidden = !isPromos;
-      document.getElementById('banners-section').hidden = isPromos;
+      document.getElementById('banners-section').hidden = !isBanners;
+      document.getElementById('stats-section').hidden = !isStats;
       document.getElementById('btn-add-promo').hidden = !isPromos;
-      document.getElementById('btn-add-banner').hidden = isPromos;
+      document.getElementById('btn-add-banner').hidden = !isBanners;
       const activeCls = "flex items-center gap-3 px-3.5 py-2.5 rounded-md bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-lg text-left transition-colors duration-state-change";
       const idleCls = "flex items-center gap-3 px-3.5 py-2.5 rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high font-label text-label-lg text-left transition-colors duration-state-change";
       document.getElementById('nav-promos-btn').className = isPromos ? activeCls : idleCls;
-      document.getElementById('nav-banners-btn').className = isPromos ? idleCls : activeCls;
+      document.getElementById('nav-banners-btn').className = isBanners ? activeCls : idleCls;
+      document.getElementById('nav-stats-btn').className = isStats ? activeCls : idleCls;
+    }
+
+    let statsPeriod = 'day';
+    let statsEvents = [];
+
+    function setStatsPeriod(p) {
+      statsPeriod = p;
+      const active = "px-4 py-1.5 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md";
+      const idle = "px-4 py-1.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md";
+      document.getElementById('stat-day-btn').className = p === 'day' ? active : idle;
+      document.getElementById('stat-month-btn').className = p === 'month' ? active : idle;
+      renderStats();
+    }
+
+    async function loadStats() {
+      const since = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
+      const { data, error } = await sb.from('analytics_events').select('*').gte('created_at', since).order('created_at', { ascending: false });
+      if (error) { console.warn('Statistika:', error.message); return; }
+      statsEvents = data || [];
+      const todayStart = new Date();
+      todayStart.setHours(0, 0, 0, 0);
+      const todayCopies = statsEvents.filter(e => e.event_type === 'copy' && new Date(e.created_at) >= todayStart).length;
+      const kpiEl = document.getElementById('kpi-today-copies');
+      if (kpiEl) kpiEl.textContent = todayCopies;
+      renderStats();
+    }
+
+    function renderStats() {
+      const cutoff = new Date();
+      if (statsPeriod === 'day') {
+        cutoff.setHours(0, 0, 0, 0);
+      } else {
+        cutoff.setDate(cutoff.getDate() - 30);
+      }
+      const list = statsEvents.filter(e => new Date(e.created_at) >= cutoff);
+      document.getElementById('stat-visits').textContent = list.filter(e => e.event_type === 'visit').length;
+      document.getElementById('stat-copies').textContent = list.filter(e => e.event_type === 'copy').length;
+      document.getElementById('stat-searches').textContent = list.filter(e => e.event_type === 'search').length;
+
+      const countTop = (type) => {
+        const map = {};
+        list.filter(e => e.event_type === type && e.label).forEach(e => {
+          const key = e.label.trim();
+          map[key] = (map[key] || 0) + 1;
+        });
+        return Object.entries(map).sort((a, b) => b[1] - a[1]).slice(0, 10);
+      };
+
+      const renderTopList = (elId, items, emptyMsg) => {
+        const el = document.getElementById(elId);
+        if (items.length === 0) {
+          el.innerHTML = `<li class="text-light-on-surface-variant">${emptyMsg}</li>`;
+          return;
+        }
+        const max = items[0][1] || 1;
+        el.innerHTML = items.map(([label, count]) => `
+          <li class="space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="truncate font-medium">${label}</span>
+              <span class="font-code text-label-md tabular-nums text-light-primary dark:text-dark-primary">${count}</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high overflow-hidden">
+              <div class="h-full rounded-full bg-light-primary dark:bg-dark-primary" style="width:${Math.round((count / max) * 100)}%"></div>
+            </div>
+          </li>
+        `).join('');
+      };
+
+      renderTopList('stat-top-copies', countTop('copy'), 'Hali nusxalashlar qayd etilmadi.');
+      renderTopList('stat-top-searches', countTop('search'), 'Hali qidiruvlar qayd etilmadi.');
     }
 
     async function loadBanners() {
