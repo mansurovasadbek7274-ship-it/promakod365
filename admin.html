@@ -3,7 +3,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
   <title>Promakod365 — Admin panel (Supabase)</title>
-  <link rel="icon" type="image/jpeg" href="logo.jpg">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -236,10 +237,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span class="material-symbols-outlined text-[16px]">refresh</span> Yangilash
               </button>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-5"><span class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Tashriflar</span><p id="stat-visits" class="font-headline text-headline-lg mt-1 tabular-nums">0</p></div>
               <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-5"><span class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Nusxalashlar</span><p id="stat-copies" class="font-headline text-headline-lg mt-1 tabular-nums">0</p></div>
               <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-5"><span class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Qidiruvlar</span><p id="stat-searches" class="font-headline text-headline-lg mt-1 tabular-nums">0</p></div>
+              <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-5"><span class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Do‘kon bosishlar</span><p id="stat-shop-clicks" class="font-headline text-headline-lg mt-1 tabular-nums">0</p></div>
             </div>
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
               <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-5"><h3 class="font-headline text-headline-sm mb-4">Eng ko‘p nusxalangan promokodlar</h3><ul id="stat-top-copies" class="space-y-3 text-body-md"><li class="text-light-on-surface-variant">Ma‘lumot yuklanmoqda...</li></ul></div>
@@ -279,6 +281,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-high text-body-sm cursor-pointer"><input type="checkbox" name="f-cat" value="Marketpleys"> <span>Marketpleys</span></label>
           <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-high text-body-sm cursor-pointer"><input type="checkbox" name="f-cat" value="Bank"> <span>Bank</span></label>
           <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-high text-body-sm cursor-pointer"><input type="checkbox" name="f-cat" value="Raqamli"> <span>Raqamli</span></label>
+          <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-high text-body-sm cursor-pointer"><input type="checkbox" name="f-cat" value="Daromad"> <span>Daromad</span></label>
         </div>
       </div>
       <div>
@@ -411,7 +414,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const sb = supabase.createClient(PK_CONFIG.url, PK_CONFIG.key);
+    const hasSupabaseConfig = window.PK_CONFIG && PK_CONFIG.url && !PK_CONFIG.url.includes('YOUR-PROJECT') && PK_CONFIG.key && !PK_CONFIG.key.includes('YOUR-ANON');
+    const sb = (hasSupabaseConfig && typeof supabase !== 'undefined') ? supabase.createClient(PK_CONFIG.url, PK_CONFIG.key) : null;
     const INPUT = "w-full rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant px-3 py-2 text-body-md";
     let rows = [];
     let bannerRows = [];
@@ -431,7 +435,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     document.getElementById('login-form').onsubmit = async e => {
       e.preventDefault();
-      if (!PK_CONFIG.url || PK_CONFIG.url.includes('YOUR-PROJECT')) {
+      if (!sb) {
         document.getElementById('l-msg').textContent = 'Avval config.js fayliga Supabase URL va anon key ni kiriting.';
         return;
       }
@@ -695,6 +699,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       document.getElementById('stat-visits').textContent = list.filter(e => e.event_type === 'visit').length;
       document.getElementById('stat-copies').textContent = list.filter(e => e.event_type === 'copy').length;
       document.getElementById('stat-searches').textContent = list.filter(e => e.event_type === 'search').length;
+      document.getElementById('stat-shop-clicks').textContent = list.filter(e => e.event_type === 'shop_click').length;
 
       const countTop = (type) => {
         const map = {};
@@ -1029,7 +1034,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     })();
 
     (async function init() {
-      if (!PK_CONFIG.url || PK_CONFIG.url.includes('YOUR-PROJECT')) {
+      if (!sb) {
         document.getElementById('l-msg').textContent = 'Supabase hali ulanmagan (config.js ni to‘ldiring).';
         document.getElementById('login-dialog').showModal();
         return;

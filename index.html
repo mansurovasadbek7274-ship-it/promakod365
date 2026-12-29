@@ -2,9 +2,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Promakod365 — Promokodlar va chegirmalar (2027)</title>
+  <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://promakod365.uz/">
-  <link rel="icon" type="image/jpeg" href="https://promakod365.uz/logo.jpg">
-  <link rel="apple-touch-icon" href="https://promakod365.uz/logo.jpg">
+  <link rel="icon" href="https://promakod365.uz/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="192x192" href="https://promakod365.uz/favicon.png">
+  <link rel="apple-touch-icon" href="https://promakod365.uz/favicon.png">
   <meta name="description" content="O‘zbekiston promokodlar va chegirmalar katalogi: Uzum Market, Yandex Eats, Bellissimo, WB Taxi, TBC Bank uchun har kuni yangi va faol promokodlar.">
   <meta name="keywords" content="promokod, promakod, promokod365, chegirmalar, uzum market promokod, yandex eats promokod, bellissimo promokod, wb taxi promokod, promokod 2027">
   <meta property="og:site_name" content="Promakod365">
@@ -36,6 +38,21 @@
           "https://youtube.com/@Promokod-uzbek1stan",
           "https://t.me/Promokodchi_uz",
           "https://instagram.com/promokod.bellissimo"
+        ]
+      },
+      {
+        "@type": "ItemList",
+        "name": "O‘zbekiston faol promokodlari katalogi",
+        "url": "https://promakod365.uz/",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Bellissimo Pizza promokodi: ASADBEK30 (-30 000 so‘m)" },
+          { "@type": "ListItem", "position": 2, "name": "Yandex Eats promokodi: UKNI73 (-45 000 so‘m)" },
+          { "@type": "ListItem", "position": 3, "name": "WB Taxi promokodi: 51E7cNLC5YVKA (-20 000 so‘m)" },
+          { "@type": "ListItem", "position": 4, "name": "Yandex Lavka promokodi: NUR36729 (-55%)" },
+          { "@type": "ListItem", "position": 5, "name": "Yandex Plus promokodi: 59YSJSFJ68 (30 kun bepul)" },
+          { "@type": "ListItem", "position": 6, "name": "JET samokat promokodi: EUGHWF (-50%)" },
+          { "@type": "ListItem", "position": 7, "name": "TBC Bank Salom Card promokodi: VSD878B919 (50 000 so‘m bonus)" },
+          { "@type": "ListItem", "position": 8, "name": "Uzum Market va Uzum Tezkor chegirmalari (BEPUL)" }
         ]
       }
     ]
@@ -285,7 +302,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="max-w-6xl mx-auto flex flex-col gap-8">
 
           <section aria-label="Tavsiya etilgan aksiyalar" class="relative rounded-xl overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container">
-            <div id="banner-track" class="relative">
+            <div id="banner-track" class="relative select-none cursor-grab active:cursor-grabbing" style="touch-action: pan-y;">
               <div class="banner-slide grid grid-cols-1 md:grid-cols-12 items-center gap-6 p-6 sm:p-8 bg-gradient-to-br from-[#990F0C] via-[#B91C1C] to-[#7F1D1D] text-white min-h-[240px]">
                 <div class="md:col-span-7 flex flex-col gap-3">
                   <div class="flex items-center gap-2">
@@ -446,6 +463,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <button aria-pressed="false" type="button" onclick="filterCategory('Raqamli', this)" class="category-chip shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
                 <span data-i18n="cat_digital">Raqamli xizmat</span>
               </button>
+              <button aria-pressed="false" type="button" onclick="filterCategory('Daromad', this)" class="category-chip shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+                <span data-i18n="cat_income">Daromad</span>
+              </button>
               <a href="shop.html" class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-primary dark:text-dark-primary border border-light-primary/40 dark:border-dark-primary/40 font-label text-label-md hover:bg-light-secondary-container/40 transition-colors duration-state-change">
                 <span class="material-symbols-outlined text-[16px]" aria-hidden="true">shopping_bag</span>
                 <span data-i18n="cat_shop">Do‘kon (Shop)</span>
@@ -454,7 +474,32 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </section>
 
           <section id="promos-list-section" aria-label="Promokodlar ro‘yxati">
-            <div id="promo-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 items-stretch"></div>
+            <div id="promo-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 items-stretch">
+              <article class="bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-5">
+                <h3 class="font-title text-title-md">Bellissimo Pizza — ASADBEK30 (-30 000 so‘m)</h3>
+                <p class="text-body-md text-light-on-surface-variant">70 000 so‘mdan yuqori ilk buyurtmaga -30 000 so‘m chegirma (faqat ilovada).</p>
+              </article>
+              <article class="bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-5">
+                <h3 class="font-title text-title-md">Yandex Eats — UKNI73 (-45 000 so‘m)</h3>
+                <p class="text-body-md text-light-on-surface-variant">120 000 so‘mdan yuqori birinchi buyurtmaga –45 000 so‘m chegirma.</p>
+              </article>
+              <article class="bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-5">
+                <h3 class="font-title text-title-md">WB Taxi — 51E7cNLC5YVKA (-20 000 so‘m)</h3>
+                <p class="text-body-md text-light-on-surface-variant">Birinchi safaringizga 20 000 so‘mgacha chegirma.</p>
+              </article>
+              <article class="bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-5">
+                <h3 class="font-title text-title-md">Yandex Lavka — NUR36729 (-55%)</h3>
+                <p class="text-body-md text-light-on-surface-variant">Birinchi buyurtmangizga 55% chegirma (70 000 so‘mgacha).</p>
+              </article>
+              <article class="bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-5">
+                <h3 class="font-title text-title-md">TBC Bank — VSD878B919 (50 000 so‘m)</h3>
+                <p class="text-body-md text-light-on-surface-variant">Salom Card buyurtma qilib 300 000 so‘m xarid qiling va 50 000 so‘m bonus oling.</p>
+              </article>
+              <article class="bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-5">
+                <h3 class="font-title text-title-md">Uzum Market va Uzum Tezkor — BEPUL</h3>
+                <p class="text-body-md text-light-on-surface-variant">Uzum Marketda 30% gacha chegirma va Uzum Tezkorda bepul yetkazish.</p>
+              </article>
+            </div>
             <div id="empty-state" hidden class="bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-10 text-center">
               <span class="material-symbols-outlined text-[40px] text-light-on-surface-variant dark:text-dark-on-surface-variant mb-2">search_off</span>
               <h3 class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface mb-1">Hech narsa topilmadi</h3>
@@ -485,26 +530,26 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     const DEFAULT_PROMOS = [
-      { id: 1, brand: 'Bellissimo Pizza', initial: '🍕', category: 'Taom', isNew: true, discount: '-30 000 so‘m', title: '70 000 so‘mdan yuqori ilk buyurtmaga -30 000 so‘m chegirma (faqat ilovada)', code: 'ASADBEK30', url: 'https://bp.uz/app', region: 'Butun O‘zbekiston', expires: '31.12.2026' },
-      { id: 2, brand: 'Yandex Eats', initial: '🍽', category: 'Taom', isNew: true, discount: '-45 000 so‘m', title: '120 000 so‘mdan yuqori birinchi buyurtmaga –45 000 so‘m (Do‘konlar: UZR4BN –35 000 so‘m)', code: 'UKNI73', url: '', region: 'Toshkent, Samarqand', expires: '31.12.2026' },
-      { id: 3, brand: 'WB Taxi', initial: '🚕', category: 'Transport', isNew: true, discount: '-20 000 so‘m', title: 'Birinchi safaringizga 20 000 so‘mgacha chegirma (20 000 tarvuz = 20 000 so‘m)', code: '51E7cNLC5YVKA', url: '', region: 'Butun O‘zbekiston', expires: '31.12.2026' },
-      { id: 4, brand: 'Yandex Lavka', initial: '🛒', category: 'Taom', isNew: true, discount: '-55%', title: 'Birinchi buyurtmangizga 55% chegirma (70 000 so‘mgacha, bank kartasi orqali)', code: 'NUR36729', url: 'https://lavkauz.prfl.me/Promokodchi_uz/1rcht2', region: 'Toshkent', expires: '31.12.2026' },
-      { id: 5, brand: 'Yandex Plus', initial: '✨', category: 'Raqamli, Transport', isNew: true, discount: '30 kun bepul', title: '30 kunlik bepul obuna: Music, Kinopoisk, Books va Yandex Go keshbek', code: '59YSJSFJ68', url: 'https://ypls-eats.prfl.me/Uzum_Eats_Promokodlar/74o14u', region: 'Butun O‘zbekiston', expires: '31.12.2026' },
-      { id: 6, brand: 'JET', initial: '🛴', category: 'Transport', isNew: true, discount: '-50%', title: 'JET samokatlarida birinchi sayohatingizga 50% chegirma', code: 'EUGHWF', url: 'https://jetshr.onelink.me/s6Xh/jetinvite', region: 'Toshkent', expires: '31.12.2026' },
-      { id: 7, brand: 'Dodo Pizza', initial: '🍕', category: 'Taom', isNew: false, discount: '-30%', title: 'Birinchi buyurtmangizga -30% chegirma (faqat ilova orqali)', code: 'DODO30', url: '', region: 'Butun O‘zbekiston', expires: '31.12.2026' },
-      { id: 8, brand: 'TBC Bank', initial: '🏦', category: 'Bank', isNew: true, discount: '50 000 so‘m', title: 'Salom Card buyurtma qilib 300 000 so‘m xarid qiling va 50 000 so‘m bonus oling', code: 'VSD878B919', url: 'https://app.tbcbank.uz/SfqR/1zkhgk19', region: 'Butun O‘zbekiston', expires: '31.12.2026' },
-      { id: 9, brand: 'SQB Bank', initial: '🏦', category: 'Bank', isNew: false, discount: 'Bonus', title: 'SQB Mobile ilovasini yuklab olib promokod kiriting va barcha qulayliklardan foydalaning', code: '6IQTTMF', url: 'https://mobile.sqb.uz/api/page/referral?id=6I1QTTMF', region: 'Butun O‘zbekiston', expires: '31.12.2026' },
-      { id: 10, brand: 'Payme Plus', initial: '💳', category: 'Bank', isNew: true, discount: '30 kun bepul', title: '5 mln so‘mgacha 0% komissiya, 1% keshbek, Yandex Go’da 10% gacha keshbek', code: '', url: 'https://paymeuz.onelink.me/raWU/r/?invite=R8R5X7Z', region: 'Butun O‘zbekiston', expires: '31.12.2026' },
-      { id: 11, brand: 'Uzum Bank', initial: '🏦', category: 'Bank', isNew: false, discount: '7% keshbek', title: 'Korzinkaʼdan Uzum karta bilan to‘lab har bir xariddan 7% keshbek oling', code: '', url: 'https://b.2u.uz/ref?c=50&a=paVA84yvAa', region: 'Butun O‘zbekiston', expires: '31.12.2026' },
-      { id: 12, brand: 'Uzum Market', initial: '🛒', category: 'Marketpleys', isNew: false, discount: '30% gacha', title: 'Bepul Uzum karta orqali Uzum Marketda 30% gacha chegirma va 10% gacha keshbek', code: '', url: 'https://b.2u.uz/ref?c=50&a=paVA84yvAa', region: 'Butun O‘zbekiston', expires: '31.12.2026' },
-      { id: 13, brand: 'Uzum Tezkor', initial: '🚀', category: 'Taom', isNew: false, discount: 'Bepul yetkazish', title: '60 000 so‘mdan yuqori xaridga bepul yetkazish va Uzum karta bilan 5% chegirma', code: 'BEPUL', url: 'https://b.2u.uz/ref?c=50&a=paVA84yvAa', region: 'Butun O‘zbekiston', expires: '31.12.2026' },
-      { id: 14, brand: 'Listee', initial: '🚚', category: 'Marketpleys', isNew: true, discount: '-90%', title: 'Dastlabki 3 ta yetkazib berish 1 so‘mdan, birinchi e’lonni ilgari surishga 90% chegirma', code: 'AFF4AKQ5', url: 'https://listee.prfl.me/Promokodchi_uz/jeyffy', region: 'Butun O‘zbekiston', expires: '31.12.2026' },
-      { id: 15, brand: 'Yodla', initial: '🚗', category: 'Raqamli', isNew: false, discount: '-10%', title: 'YHQ testlariga tayyorlanish uchun Yodla Pro’ga 10% chegirma', code: 'ASADBEK10', url: 'https://yodla-app.uz/app/buy-pro?promo=ASADBEK10', region: 'Butun O‘zbekiston', expires: '31.12.2026' },
-      { id: 16, brand: 'Rizo Go', initial: '🚕', category: 'Transport', isNew: false, discount: '10 000 ball', title: 'Ilovani yuklab olib 30 kun ichida birinchi safaringizni qiling — 10 000 ball bonus', code: '', url: 'https://go.rizo.uz/r/w69jkvzc', region: 'Butun O‘zbekiston', expires: '31.12.2026' },
+      { id: 1, brand: 'Bellissimo Pizza', initial: '🍕', category: 'Taom', isNew: true, discount: '-30 000 so‘m', title: '70 000 so‘mdan yuqori ilk buyurtmaga -30 000 so‘m chegirma (faqat ilovada)', code: 'ASADBEK30', url: 'https://bp.uz/app', region: 'Butun O‘zbekiston', expires: '31.12.2027' },
+      { id: 2, brand: 'Yandex Eats', initial: '🍽', category: 'Taom', isNew: true, discount: '-45 000 so‘m', title: '120 000 so‘mdan yuqori birinchi buyurtmaga –45 000 so‘m (Do‘konlar: UZR4BN –35 000 so‘m)', code: 'UKNI73', url: '', region: 'Toshkent, Samarqand', expires: '31.12.2027' },
+      { id: 3, brand: 'WB Taxi', initial: '🚕', category: 'Transport', isNew: true, discount: '-20 000 so‘m', title: 'Birinchi safaringizga 20 000 so‘mgacha chegirma (20 000 tarvuz = 20 000 so‘m)', code: '51E7cNLC5YVKA', url: '', region: 'Butun O‘zbekiston', expires: '31.12.2027' },
+      { id: 4, brand: 'Yandex Lavka', initial: '🛒', category: 'Taom', isNew: true, discount: '-55%', title: 'Birinchi buyurtmangizga 55% chegirma (70 000 so‘mgacha, bank kartasi orqali)', code: 'NUR36729', url: 'https://lavkauz.prfl.me/Promokodchi_uz/1rcht2', region: 'Toshkent', expires: '31.12.2027' },
+      { id: 5, brand: 'Yandex Plus', initial: '✨', category: 'Raqamli, Transport', isNew: true, discount: '30 kun bepul', title: '30 kunlik bepul obuna: Music, Kinopoisk, Books va Yandex Go keshbek', code: '59YSJSFJ68', url: 'https://ypls-eats.prfl.me/Uzum_Eats_Promokodlar/74o14u', region: 'Butun O‘zbekiston', expires: '31.12.2027' },
+      { id: 6, brand: 'JET', initial: '🛴', category: 'Transport', isNew: true, discount: '-50%', title: 'JET samokatlarida birinchi sayohatingizga 50% chegirma', code: 'EUGHWF', url: 'https://jetshr.onelink.me/s6Xh/jetinvite', region: 'Toshkent', expires: '31.12.2027' },
+      { id: 7, brand: 'Dodo Pizza', initial: '🍕', category: 'Taom', isNew: false, discount: '-30%', title: 'Birinchi buyurtmangizga -30% chegirma (faqat ilova orqali)', code: 'DODO30', url: '', region: 'Butun O‘zbekiston', expires: '31.12.2027' },
+      { id: 8, brand: 'TBC Bank', initial: '🏦', category: 'Bank', isNew: true, discount: '50 000 so‘m', title: 'Salom Card buyurtma qilib 300 000 so‘m xarid qiling va 50 000 so‘m bonus oling', code: 'VSD878B919', url: 'https://app.tbcbank.uz/SfqR/1zkhgk19', region: 'Butun O‘zbekiston', expires: '31.12.2027' },
+      { id: 9, brand: 'SQB Bank', initial: '🏦', category: 'Bank', isNew: false, discount: 'Bonus', title: 'SQB Mobile ilovasini yuklab olib promokod kiriting va barcha qulayliklardan foydalaning', code: '6IQTTMF', url: 'https://mobile.sqb.uz/api/page/referral?id=6I1QTTMF', region: 'Butun O‘zbekiston', expires: '31.12.2027' },
+      { id: 10, brand: 'Payme Plus', initial: '💳', category: 'Bank', isNew: true, discount: '30 kun bepul', title: '5 mln so‘mgacha 0% komissiya, 1% keshbek, Yandex Go’da 10% gacha keshbek', code: '', url: 'https://paymeuz.onelink.me/raWU/r/?invite=R8R5X7Z', region: 'Butun O‘zbekiston', expires: '31.12.2027' },
+      { id: 11, brand: 'Uzum Bank', initial: '🏦', category: 'Bank', isNew: false, discount: '7% keshbek', title: 'Korzinkaʼdan Uzum karta bilan to‘lab har bir xariddan 7% keshbek oling', code: '', url: 'https://b.2u.uz/ref?c=50&a=paVA84yvAa', region: 'Butun O‘zbekiston', expires: '31.12.2027' },
+      { id: 12, brand: 'Uzum Market', initial: '🛒', category: 'Marketpleys', isNew: false, discount: '30% gacha', title: 'Bepul Uzum karta orqali Uzum Marketda 30% gacha chegirma va 10% gacha keshbek', code: '', url: 'https://b.2u.uz/ref?c=50&a=paVA84yvAa', region: 'Butun O‘zbekiston', expires: '31.12.2027' },
+      { id: 13, brand: 'Uzum Tezkor', initial: '🚀', category: 'Taom', isNew: false, discount: 'Bepul yetkazish', title: '60 000 so‘mdan yuqori xaridga bepul yetkazish va Uzum karta bilan 5% chegirma', code: 'BEPUL', url: 'https://b.2u.uz/ref?c=50&a=paVA84yvAa', region: 'Butun O‘zbekiston', expires: '31.12.2027' },
+      { id: 14, brand: 'Listee', initial: '🚚', category: 'Marketpleys', isNew: true, discount: '-90%', title: 'Dastlabki 3 ta yetkazib berish 1 so‘mdan, birinchi e’lonni ilgari surishga 90% chegirma', code: 'AFF4AKQ5', url: 'https://listee.prfl.me/Promokodchi_uz/jeyffy', region: 'Butun O‘zbekiston', expires: '31.12.2027' },
+      { id: 15, brand: 'Yodla', initial: '🚗', category: 'Raqamli', isNew: false, discount: '-10%', title: 'YHQ testlariga tayyorlanish uchun Yodla Pro’ga 10% chegirma', code: 'ASADBEK10', url: 'https://yodla-app.uz/app/buy-pro?promo=ASADBEK10', region: 'Butun O‘zbekiston', expires: '31.12.2027' },
+      { id: 16, brand: 'Rizo Go', initial: '🚕', category: 'Transport', isNew: false, discount: '10 000 ball', title: 'Ilovani yuklab olib 30 kun ichida birinchi safaringizni qiling — 10 000 ball bonus', code: '', url: 'https://go.rizo.uz/r/w69jkvzc', region: 'Butun O‘zbekiston', expires: '31.12.2027' },
       { id: 17, brand: 'Beeline Internet Paketlari', initial: '🌐', category: 'Raqamli', isNew: false, discount: 'Maxsus narx', title: '7 kunlik va 30 kunlik hamyonbop internet paketlari (Telegram guruh)', code: '', url: 'https://t.me/beeline_internet_paketlar', region: 'Butun O‘zbekiston', expires: 'Cheklanmagan' },
-      { id: 18, brand: 'Pul ishlash (Uzum)', initial: '💵', category: 'Bank', isNew: false, discount: '40 000 so‘m', title: 'Do‘stlaringizga bepul Uzum karta tavsiya qilib har bir karta uchun 40 000 so‘mgacha bonus oling', code: '', url: 'https://telegram.me/UzumBankRbot?start=paVA84yvAa', region: 'Butun O‘zbekiston', expires: 'Cheklanmagan' },
-      { id: 19, brand: 'Coca-Cola Aksiya', initial: '🚗', category: 'Marketpleys', isNew: true, discount: 'Jetour yutug‘i', title: 'Tillarang qopqoq ostidagi kodlarni ro‘yxatdan o‘tkazib 10 ta Jetour avtomobili o‘yinida qatnashing', code: '', url: 'https://t.me/uzcocacolabot?start=ref_899582825', region: 'Butun O‘zbekiston', expires: '31.12.2026' },
-      { id: 20, brand: 'CS2 Skinlar', initial: '🎮', category: 'Raqamli', isNew: false, discount: 'Bepul skin', title: 'Telegram ilovasida topshiriqlarni bajaring va har kuni bepul CS2 skinlarini oling', code: '', url: 'https://t.me/cs_shot_bot/app?startapp=ref_82d1e381-4b34-4034-8e87-8a2144a06d5b', region: 'Butun O‘zbekiston', expires: 'Cheklanmagan' }
+      { id: 18, brand: 'Pul ishlash (Uzum)', initial: '💵', category: 'Bank, Daromad', isNew: false, discount: '40 000 so‘m', title: 'Do‘stlaringizga bepul Uzum karta tavsiya qilib har bir karta uchun 40 000 so‘mgacha bonus oling', code: '', url: 'https://telegram.me/UzumBankRbot?start=paVA84yvAa', region: 'Butun O‘zbekiston', expires: 'Cheklanmagan' },
+      { id: 19, brand: 'Coca-Cola Aksiya', initial: '🚗', category: 'Marketpleys', isNew: true, discount: 'Jetour yutug‘i', title: 'Tillarang qopqoq ostidagi kodlarni ro‘yxatdan o‘tkazib 10 ta Jetour avtomobili o‘yinida qatnashing', code: '', url: 'https://t.me/uzcocacolabot?start=ref_899582825', region: 'Butun O‘zbekiston', expires: '31.12.2027' },
+      { id: 20, brand: 'CS2 Skinlar', initial: '🎮', category: 'Raqamli, Daromad', isNew: false, discount: 'Bepul skin', title: 'Telegram ilovasida topshiriqlarni bajaring va har kuni bepul CS2 skinlarini oling', code: '', url: 'https://t.me/cs_shot_bot/app?startapp=ref_82d1e381-4b34-4034-8e87-8a2144a06d5b', region: 'Butun O‘zbekiston', expires: 'Cheklanmagan' }
     ];
 
     let PROMOS = [...DEFAULT_PROMOS];
@@ -515,7 +560,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         nav_home: "Bosh sahifa", nav_categories: "Kategoriyalar", nav_about: "Biz haqimizda", nav_partner: "Hamkorlik", nav_contact: "Aloqa", nav_admin: "Admin panel", hero_title: "O‘zbekistonning eng foydali va tekshirilgan promokodlari", about_title: "Biz haqimizda", about_desc: "Promakod365 — Yandex Go, Uzum Market, Bellissimo Pizza, Apex Pizza va boshqa mashhur brendlar uchun har kuni tekshiriladigan promokodlar va chegirmalar katalogi.", how_title: "Qanday ishlatiladi?", how_desc: "O‘zingizga kerakli ilova uchun promokodni qidirib topasiz, kodni nusxalaysiz va o‘sha ilovaga kirib, buyurtma vaqtida «Promokod» degan joyiga kiritasiz.", about_support_title: "Yordam va hamkorlik", about_broken_desc: "Agar biror promokod ishlamasa, «Aloqa» tugmasi orqali bizga yuboring — albatta tekshirib, to‘g‘rilab qo‘yamiz.", about_partner_desc: "Sizda yangi promokodlar yoki takliflar bo‘lsa, «Hamkorlik» tugmasini bosib yozib qoldiring — albatta yordam beramiz.",
         socials_label: "Bizning tarmoqlar", theme_light: "Kunduzgi", theme_dark: "Kechki",
         section_title: "Barcha promokodlar", cat_all: "Barchasi", cat_new: "Yangi",
-        cat_food: "Taom", cat_transport: "Transport", cat_market: "Marketpleys", cat_bank: "Bank va Keshbek", cat_digital: "Raqamli xizmat", cat_shop: "Do‘kon (Shop)",
+        cat_food: "Taom", cat_transport: "Transport", cat_market: "Marketpleys", cat_bank: "Bank va Keshbek", cat_digital: "Raqamli xizmat", cat_income: "Daromad", cat_shop: "Do‘kon (Shop)",
         shop_title: "Do‘kon (Shop) — Tavsiya etilgan mahsulotlar", btn_order: "Buyurtma berish", shop_empty: "Hozircha do‘konda mahsulotlar yo‘q.",
         btn_copy: "Nusxalash", btn_open: "Ilovani yuklash", btn_go: "O‘tish", btn_claim: "Chegirmani olish", btn_search: "Qidirish", copied: "Nusxalandi!", copies_label: "marta nusxalandi",
         slide1_title: "-30 000 so‘m birinchi buyurtmaga",
@@ -531,7 +576,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         nav_home: "Главная", nav_categories: "Категории", nav_about: "О нас", nav_partner: "Сотрудничество", nav_contact: "Контакты", nav_admin: "Админ панель", hero_title: "Самые выгодные и проверенные промокоды Узбекистана", about_title: "О нас", about_desc: "Promakod365 — каталог ежедневно проверяемых промокодов и скидок для Yandex Go, Uzum Market, Bellissimo Pizza, Apex Pizza и других популярных брендов.", how_title: "Как использовать?", how_desc: "Найдите промокод для нужного приложения, скопируйте его и вставьте в поле «Промокод» при оформлении заказа.", about_support_title: "Помощь и сотрудничество", about_broken_desc: "Если какой-то промокод не работает, напишите нам через кнопку «Контакты» — мы обязательно проверим и исправим.", about_partner_desc: "Если у вас есть промокоды или предложения, нажмите «Сотрудничество» и напишите нам — мы обязательно поможем.",
         socials_label: "Наши соцсети", theme_light: "Светлая", theme_dark: "Тёмная",
         section_title: "Все промокоды", cat_all: "Все", cat_new: "Новые",
-        cat_food: "Еда", cat_transport: "Транспорт", cat_market: "Маркетплейс", cat_bank: "Банки и Кешбэк", cat_digital: "Цифровые", cat_shop: "Магазин (Shop)",
+        cat_food: "Еда", cat_transport: "Транспорт", cat_market: "Маркетплейс", cat_bank: "Банки и Кешбэк", cat_digital: "Цифровые", cat_income: "Доход", cat_shop: "Магазин (Shop)",
         shop_title: "Магазин (Shop) — Рекомендуемые товары", btn_order: "Заказать", shop_empty: "Пока нет товаров в магазине.",
         btn_copy: "Копировать", btn_open: "Скачать", btn_go: "Перейти", btn_claim: "Получить скидку", btn_search: "Найти", copied: "Скопировано!", copies_label: "раз скопировано",
         slide1_title: "-30 000 сум на первый заказ",
@@ -790,7 +835,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
     }
 
-    function goToSlide(idx) {
+    let bannerTimer = setInterval(() => nextSlide(false), 5000);
+    function resetBannerTimer() {
+      clearInterval(bannerTimer);
+      bannerTimer = setInterval(() => nextSlide(false), 5000);
+    }
+    function goToSlide(idx, manual = true) {
       const slides = document.querySelectorAll('.banner-slide');
       const dots = document.querySelectorAll('.banner-dot');
       if (!slides.length) return;
@@ -803,10 +853,52 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         d.classList.toggle('dark:bg-dark-primary', i === currentSlide);
         d.classList.toggle('bg-light-outline-variant', i !== currentSlide);
       });
+      if (manual) resetBannerTimer();
     }
-    function nextSlide() { goToSlide(currentSlide + 1); }
-    function prevSlide() { goToSlide(currentSlide - 1); }
-    setInterval(nextSlide, 5000);
+    function nextSlide(manual = true) { goToSlide(currentSlide + 1, manual); }
+    function prevSlide(manual = true) { goToSlide(currentSlide - 1, manual); }
+
+    (function initBannerSwipe() {
+      const track = document.getElementById('banner-track');
+      if (!track) return;
+      let startX = 0, startY = 0, isDown = false;
+
+      track.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        isDown = true;
+      }, { passive: true });
+
+      track.addEventListener('touchend', (e) => {
+        if (!isDown || !e.changedTouches.length) return;
+        isDown = false;
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+          if (dx < 0) nextSlide(true);
+          else prevSlide(true);
+        }
+      }, { passive: true });
+
+      track.addEventListener('mousedown', (e) => {
+        if (e.button !== 0 || e.target.closest('a, button')) return;
+        startX = e.clientX;
+        startY = e.clientY;
+        isDown = true;
+      });
+
+      window.addEventListener('mouseup', (e) => {
+        if (!isDown) return;
+        isDown = false;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+          if (dx < 0) nextSlide(true);
+          else prevSlide(true);
+        }
+      });
+    })();
 
     function setLanguage(lang) {
       currentLang = lang;
